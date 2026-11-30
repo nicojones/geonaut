@@ -6,12 +6,13 @@ export const SCROLL_PADDING = 150;
 export const TZ_OFFSET = new Date().getTimezoneOffset() * 60_000;
 
 /**
- * Allowed image types
+ * Allowed image types. The API only takes JPEG and PNG.
+ * Don't list HEIC here: when `accept` names only JPEG/PNG, iOS converts camera
+ * photos (HEIC) to JPEG before handing them to the page.
  */
 export const ALLOWED_CUSTOM_DATA_FILE_FORMATS = {
   "image/jpeg": ".jpg",
   "image/png": ".png",
-  "image/heic": ".heic",
 } as const;
 
 /**

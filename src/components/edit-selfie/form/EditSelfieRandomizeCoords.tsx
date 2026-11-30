@@ -1,6 +1,6 @@
 import { ArrowPathIcon, ArrowUturnLeftIcon, XMarkIcon } from "@heroicons/react/16/solid";
 import { Input } from "@mui/joy";
-import { ChangeEventHandler, useCallback, useState } from "react";
+import { ChangeEventHandler, useCallback, useEffect, useState } from "react";
 
 interface TEditSelfieRandomizeCoordsProps {
   onClick: (maxDistanceMeters: number) => void;
@@ -10,8 +10,16 @@ const RANDOM_DISTANCE = "_random_distance_";
 const DEFAULT_DISTANCE = 100;
 
 export const EditSelfieRandomizeCoords = ({ onClick }: TEditSelfieRandomizeCoordsProps): JSX.Element => {
-  const [meters, setMeters] = useState<number>(Number(localStorage.getItem(RANDOM_DISTANCE) ?? DEFAULT_DISTANCE));
+  const [meters, setMeters] = useState<number>(DEFAULT_DISTANCE);
   const [isActive, setIsActive] = useState<boolean>(false);
+
+  // localStorage doesn't exist during server render; read the saved distance after mount.
+  useEffect(() => {
+    const saved = localStorage.getItem(RANDOM_DISTANCE);
+    if (saved !== null) {
+      setMeters(Number(saved));
+    }
+  }, []);
 
   const toggleActive = useCallback(() => setIsActive(a => !a), []);
   const handleClick = useCallback(() => onClick(meters), [meters, onClick]);
