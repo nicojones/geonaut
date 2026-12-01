@@ -4,15 +4,21 @@ import classNames from "classnames";
 import { useState } from "react";
 
 import { useJwtTokenContext } from "@/context";
-import { ISelfie } from "@/types";
+import { IClassName, ISelfie } from "@/types";
 
 import { LoveButton } from "./LoveButton";
 
-interface LoveProps {
+/** Centred on the seam between the two photos; pinned higher from lg up. */
+const DEFAULT_POSITION = "left-[50%] top-1/2 translate-y-[-50%] lg:translate-y-0 lg:-top-3 translate-x-[-50%]";
+
+interface LoveProps extends IClassName {
   selfie: ISelfie;
 }
 
-export const LoveSelfie = ({ selfie }: LoveProps): JSX.Element => {
+/**
+ * @param className Replaces the default positioning (the span is always `absolute`).
+ */
+export const LoveSelfie = ({ className = DEFAULT_POSITION, selfie }: LoveProps): JSX.Element => {
   const { api, isAuthed } = useJwtTokenContext();
 
   const [loves, setLoves] = useState<number>(selfie.loves);
@@ -31,7 +37,7 @@ export const LoveSelfie = ({ selfie }: LoveProps): JSX.Element => {
   };
 
   return (
-    <span className="absolute left-[50%] top-1/2 translate-y-[-50%] lg:translate-y-0 lg:-top-3 translate-x-[-50%]">
+    <span className={classNames("absolute", className)}>
       {
         isAuthed
           ? (

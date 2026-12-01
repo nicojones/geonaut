@@ -39,7 +39,7 @@ export const SelfieCardSkeleton = ({ className = "" }: SelfieCardSkeletonProps):
 
       <div role="content" className="flex flex-col md:flex-row relative md:justify-between z-0">
         {/* Same shape as SelfieCard: the selfie inset in the landscape on phones, side by side from md up. */}
-        <div className="absolute left-3 bottom-3 z-[1] w-[35%] overflow-hidden rounded-lg border-2 border-white md:static md:w-[49%] md:rounded-none md:border-0">
+        <div className="absolute left-3 bottom-3 z-[1] w-[35%] overflow-hidden border-2 border-white md:static md:w-[49%] md:border-0">
           <AspectRatio ratio="4/3" sx={{ width: "100%" }}>
             <Skeleton animation="wave" sx={{ width: "100%" }} />
           </AspectRatio>
