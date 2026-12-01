@@ -25,7 +25,7 @@ export const SignInFormFields = ({ errors }: SignInFormFieldsProps): JSX.Element
         <Input
           startDecorator="@"
           autoFocus
-          autoComplete="off"
+          autoComplete="username"
           name="username"
         />
         {errors.username && <FormHelperText>{errors.username}</FormHelperText>}
@@ -39,6 +39,7 @@ export const SignInFormFields = ({ errors }: SignInFormFieldsProps): JSX.Element
         <Input
           startDecorator={<KeyIcon className="size-4" />}
           type="password"
+          autoComplete="current-password"
           name="password"
         />
         {errors.password && <FormHelperText>{errors.password}</FormHelperText>}

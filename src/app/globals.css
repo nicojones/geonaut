@@ -34,6 +34,12 @@
   --font-family: var(--joy-fontFamily-display);
 }
 
+/* Inside the GeoNaut iOS app's sheets there is no site header (see layout.tsx). An attribute, not a
+   class: SystemModeColorCookie replaces the html class. */
+html[data-in-app] {
+  --header-height: 0px;
+}
+
 html.dark {
   --foreground-rgb: 255, 255, 255;
   --background-rgb: 50, 50, 50;
