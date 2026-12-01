@@ -45,9 +45,14 @@ export const SelfieCard = ({ className = "", disabled = false, priority = false,
         <Image
           src={disabled ? NO_IMAGE : selfieMyImage(selfie)}
           alt="My image"
-          className="w-full md:w-1/2"
+          // On phones the selfie sits inside the landscape, bottom left; side by side from md up.
+          className={classNames(
+            "absolute left-3 bottom-3 z-[1] w-[35%] rounded-lg border-2 border-white shadow-lg",
+            "md:static md:w-1/2 md:rounded-none md:border-0 md:shadow-none",
+          )}
           width={1000}
           height={750}
+          sizes="(max-width: 767px) 35vw, 50vw"
           priority={priority}
         />
         <Image
@@ -56,6 +61,7 @@ export const SelfieCard = ({ className = "", disabled = false, priority = false,
           className="w-full md:w-1/2"
           width={1000}
           height={750}
+          sizes="(max-width: 767px) 100vw, 50vw"
           priority={priority}
         />
       </div>
