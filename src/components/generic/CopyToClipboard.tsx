@@ -17,9 +17,9 @@ export interface ICopyToClipboardProps extends IClassName {
    */
   onCopy?: () => any;
   /**
-   * Value to copy
+   * Value to copy, or a function that returns it at click time (e.g. one that reads `window`, which the server doesn't have)
    */
-  copyValue: string;
+  copyValue: string | (() => string);
   /**
    * Show a notification after the text has been copied.
    * @optional
@@ -51,7 +51,7 @@ export const CopyToClipboard = ({
     e.stopPropagation();
 
     copyToClipboard(
-      props.copyValue,
+      typeof props.copyValue === "function" ? props.copyValue() : props.copyValue,
       () => {
         props.onCopy?.();
         setCopied(true);
