@@ -38,7 +38,15 @@ export const SelfieCard = ({ className = "", disabled = false, priority = false,
         {
           !disabled &&
           <>
-            <LoveSelfie selfie={selfie} />
+            <LoveSelfie
+              selfie={selfie}
+              // Phones: bottom right of the landscape. md up: the default spot on the seam between the photos.
+              className={classNames(
+                "right-3 bottom-3",
+                "md:right-auto md:bottom-auto md:left-[50%] md:top-1/2 md:translate-x-[-50%] md:translate-y-[-50%]",
+                "lg:translate-y-0 lg:-top-3",
+              )}
+            />
             <EditSelfieButton selfie={selfie} />
           </>
         }
@@ -47,8 +55,8 @@ export const SelfieCard = ({ className = "", disabled = false, priority = false,
           alt="My image"
           // On phones the selfie sits inside the landscape, bottom left; side by side from md up.
           className={classNames(
-            "absolute left-3 bottom-3 z-[1] w-[35%] rounded-lg border-2 border-white shadow-lg",
-            "md:static md:w-1/2 md:rounded-none md:border-0 md:shadow-none",
+            "absolute left-3 bottom-3 z-[1] w-[35%] border-2 border-white shadow-lg",
+            "md:static md:w-1/2 md:border-0 md:shadow-none",
           )}
           width={1000}
           height={750}
