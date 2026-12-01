@@ -2,7 +2,7 @@ import "./globals.css";
 
 import { CssVarsProvider } from "@mui/joy";
 import type { Metadata } from "next";
-import { cookies } from "next/headers";
+import { cookies, headers } from "next/headers";
 import NextTopLoader from "nextjs-toploader";
 
 import { HeaderAndDrawer } from "@/components";
@@ -30,6 +30,13 @@ const getAuthData = async (): Promise<IJwtContextAuthedOrAnonymous> => {
   } as IJwtContextAuthedOrAnonymous;
 };
 
+/**
+ * The GeoNaut iOS app shows some pages (sign-in, upload, edit) in a sheet and adds `GeoNautApp` to
+ * its user agent. There the site's header, menu and footer are hidden, so the sheet can't be used
+ * to browse the rest of the site.
+ */
+const isInApp = (): boolean => /\bGeoNautApp\//.test(headers().get("user-agent") ?? "");
+
 export default async function RootLayout ({
   children,
 }: Readonly<{
@@ -38,12 +45,14 @@ export default async function RootLayout ({
   const contextData: IJwtContextAuthedOrAnonymous = await getAuthData();
 
   const colorScheme = cookies().get("theme" satisfies IStorageKey)?.value as IMuiThemeType | undefined;
+  const inApp = isInApp();
 
   return (
     <html
       lang="en"
       suppressHydrationWarning={true}
       className={colorScheme}
+      data-in-app={inApp || undefined}
     >
       <body className="fill-screen">
         <CssVarsProvider defaultMode={colorScheme ?? "system"} >
@@ -51,11 +60,11 @@ export default async function RootLayout ({
           <SystemModeColorCookie />
           <NextTopLoader showSpinner={false} />
           <JwtTokenContextWrapper contextData={contextData}>
-            <HeaderAndDrawer />
+            {!inApp && <HeaderAndDrawer />}
             {children}
             <Toaster />
           </JwtTokenContextWrapper>
-          <Footer />
+          {!inApp && <Footer />}
         </CssVarsProvider>
       </body>
     </html>

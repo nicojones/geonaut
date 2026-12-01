@@ -34,6 +34,7 @@ export const ResetPasswordFormFields = ({ email, errors }: ResetPasswordFormFiel
         <Input
           startDecorator={<KeyIcon className="size-4" />}
           type="password"
+          autoComplete="new-password"
           name="password"
         />
         {errors.password && <FormHelperText>{errors.password}</FormHelperText>}
@@ -47,6 +48,7 @@ export const ResetPasswordFormFields = ({ email, errors }: ResetPasswordFormFiel
         <Input
           startDecorator={<KeyIcon className="size-4" />}
           type="password"
+          autoComplete="new-password"
           name="confirm"
         />
         {errors.confirm && <FormHelperText>{errors.confirm}</FormHelperText>}

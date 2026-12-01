@@ -24,7 +24,7 @@ export const SignUpFormFields = ({ errors }: SignUpFormFieldsProps): JSX.Element
         <Input
           startDecorator={<UserIcon className="size-4" />}
           autoFocus
-          autoComplete="off"
+          autoComplete="name"
           name="name"
         />
         {errors.name && <FormHelperText>{errors.name}</FormHelperText>}
@@ -38,7 +38,7 @@ export const SignUpFormFields = ({ errors }: SignUpFormFieldsProps): JSX.Element
         <Input
           startDecorator={<EnvelopeIcon className="size-4" />}
           autoFocus
-          autoComplete="off"
+          autoComplete="email"
           name="email"
         />
         {errors.email && <FormHelperText>{errors.email}</FormHelperText>}
@@ -52,7 +52,7 @@ export const SignUpFormFields = ({ errors }: SignUpFormFieldsProps): JSX.Element
         <Input
           startDecorator="@"
           autoFocus
-          autoComplete="off"
+          autoComplete="username"
           name="username"
         />
         {errors.username && <FormHelperText>{errors.username}</FormHelperText>}
@@ -66,6 +66,7 @@ export const SignUpFormFields = ({ errors }: SignUpFormFieldsProps): JSX.Element
         <Input
           startDecorator={<KeyIcon className="size-4" />}
           type="password"
+          autoComplete="new-password"
           name="password"
         />
         {errors.password && <FormHelperText>{errors.password}</FormHelperText>}
