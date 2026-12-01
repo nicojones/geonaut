@@ -2,7 +2,7 @@ import classNames from "classnames";
 import Image from "next/image";
 
 import { NO_IMAGE } from "@/config";
-import { selfieBackgroundStyle, selfieBoxShadowStyle, selfieLcImage, selfieMyImage } from "@/functions";
+import { selfieBoxShadowStyle, selfieGradientVars, selfieLcImage, selfieMyImage } from "@/functions";
 import { IClassName, ISelfie } from "@/types";
 
 import { EditSelfieButton } from "./edit";
@@ -26,9 +26,16 @@ interface SelfieCardProps extends IClassName {
 export const SelfieCard = ({ className = "", disabled = false, priority = false, selfie }: SelfieCardProps): JSX.Element => {
   return (
     <div
-      className={classNames("flex flex-col max-w-full", className, { "pointer-events-none select-none": disabled })}
+      className={classNames(
+        "flex flex-col max-w-full",
+        // Me colour to landscape colour, in the direction the photos run: stacked on phones, side by side from md.
+        "bg-[linear-gradient(to_bottom,var(--selfie-me),var(--selfie-lc))]",
+        "md:bg-[linear-gradient(to_right,var(--selfie-me),var(--selfie-lc))]",
+        className,
+        { "pointer-events-none select-none": disabled },
+      )}
       style={{
-        background: selfieBackgroundStyle(selfie.me_color, selfie.lc_color),
+        ...selfieGradientVars(selfie.me_color, selfie.lc_color),
         boxShadow: selfieBoxShadowStyle(selfie.me_color),
       }}
     >

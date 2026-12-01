@@ -2,6 +2,7 @@
 
 import { ArrowUpTrayIcon, CameraIcon, MapPinIcon, ShareIcon, UserIcon } from "@heroicons/react/16/solid";
 import { Typography } from "@mui/joy";
+import classNames from "classnames";
 import dynamic from "next/dynamic";
 import Image from "next/image";
 
@@ -10,7 +11,7 @@ import { CommentList, EditSelfieButton, LoveSelfie, SelfieAuthors, SelfieDate } 
 import { CopyPath } from "@/components/generic";
 import { NO_IMAGE } from "@/config";
 import { useSingleSelfieContext } from "@/context/single-selfie.context";
-import { selfieBackgroundStyle, selfieLcImage, selfieMyImage, selfiePin, selfieTextColor } from "@/functions";
+import { selfieGradientVars, selfieLcImage, selfieMyImage, selfiePin, selfieTextColor } from "@/functions";
 import { IMapPin } from "@/types";
 
 import { SelfiePrevNext } from "./SelfiePrevNext";
@@ -36,8 +37,13 @@ export const SingleSelfie = ({ exists = true }: SingleSelfieProps): JSX.Element 
 
   return (
     <div
-      className="flex flex-col max-w-screen py-[var(--header-height)] relative fill-screen overflow-hidden"
-      style={{ background: selfieBackgroundStyle(selfie.me_color, selfie.lc_color) }}
+      className={classNames(
+        "flex flex-col max-w-screen py-[var(--header-height)] relative fill-screen overflow-hidden",
+        // Me colour to landscape colour, in the direction the photos run: stacked below lg, side by side from lg.
+        "bg-[linear-gradient(to_bottom,var(--selfie-me),var(--selfie-lc))]",
+        "lg:bg-[linear-gradient(to_right,var(--selfie-me),var(--selfie-lc))]",
+      )}
+      style={selfieGradientVars(selfie.me_color, selfie.lc_color)}
     >
       <div className="flex flex-col mx-auto w-[calc(100vw-100px)] md:w-[calc(100vw-200px)] lg:w-[calc(100vw-300px)]">
         <div
