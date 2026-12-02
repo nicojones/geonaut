@@ -32,3 +32,9 @@ export const PIN_GRADIENT_COLOR_FROM = "#8e44ad" as const;
 export const PIN_GRADIENT_COLOR_TO = "#27ae60" as const;
 
 export const NO_IMAGE = (process.env.NEXT_PUBLIC_RESOURCES_URL as string) + "/images/pictures/ph.png";
+
+/**
+ * Where people can write to about their account, privacy or reported content.
+ * Matches `Email / REPLY_TO` in the PHP API config.
+ */
+export const CONTACT_EMAIL = "travel@kupfer.com" as const;

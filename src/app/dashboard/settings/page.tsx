@@ -5,6 +5,7 @@ import { DashboardSheet } from "@/components/generic";
 import { serverFetch } from "@/functions/server/server-fetch.function";
 import { IResponseData, ISettings } from "@/types";
 
+import { SettingsDeleteAccount } from "./SettingsDeleteAccount";
 import { SettingsForm } from "./SettingsForm";
 
 export const metadata: Metadata = {
@@ -27,6 +28,8 @@ export default async function SettingsPage (): Promise<JSX.Element> {
     <DashboardSheet>
       <StickyHeader sticky header="settings" small />
       <SettingsForm settings={settings} />
+      <hr />
+      <SettingsDeleteAccount />
     </DashboardSheet>
   );
 }

@@ -30,6 +30,11 @@ export const AuthCard = ({ children, orElse, title }: AuthCardProps): JSX.Elemen
           <Link href={orElse.url} className="is-link">{orElse.text[1]}</Link>
         </span>
       }
+      <span className="text-xs relative mt-2 fric justify-center space-x-2 opacity-50 hover:opacity-100 transition-opacity">
+        <Link href="/privacy" className="is-link">privacy</Link>
+        <span>·</span>
+        <Link href="/terms" className="is-link">terms</Link>
+      </span>
     </div>
   );
 };
