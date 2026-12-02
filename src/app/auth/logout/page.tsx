@@ -22,11 +22,14 @@ export default function Logout ({ searchParams }: IUrlParams<never, "status">): 
     // the type of logout
     const authIssue = (["401"].includes(searchParams.status));
     // Show a message
-    toast.success(
-      authIssue
-        ? "Token expired"
-        : "Logged out successfully",
-    );
+    // after deleting the account, the delete button already said so
+    if (searchParams.status !== "deleted") {
+      toast.success(
+        authIssue
+          ? "Token expired"
+          : "Logged out successfully",
+      );
+    }
     // Redirect to the home page
     router.push(
       authIssue
