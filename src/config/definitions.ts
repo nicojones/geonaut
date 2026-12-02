@@ -35,6 +35,6 @@ export const NO_IMAGE = (process.env.NEXT_PUBLIC_RESOURCES_URL as string) + "/im
 
 /**
  * Where people can write to about their account, privacy or reported content.
- * Matches `Email / REPLY_TO` in the PHP API config.
+ * The PHP API config (`Email / REPLY_TO`) still says travel@kupfer.com; that looks like a typo.
  */
-export const CONTACT_EMAIL = "travel@kupfer.com" as const;
+export const CONTACT_EMAIL = "travel@kupfer.es" as const;
