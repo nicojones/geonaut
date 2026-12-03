@@ -7,6 +7,7 @@ export * from "./CopyPath";
 export * from "./LoadingPage";
 export * from "./Footer";
 export * from "./EmptyState";
+export * from "./JoyThemeProvider";
 export * from "./SystemModeColorCookie";
 
 // ~~ FOLDERS

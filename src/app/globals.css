@@ -85,7 +85,7 @@ body {
   }
 
   .is-link {
-    @apply as-link text-blue-500;
+    @apply as-link text-terracotta-500 dark:text-terracotta-300;
   }
 
   .comment-styles {

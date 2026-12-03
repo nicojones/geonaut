@@ -66,7 +66,7 @@ export const SingleSelfie = ({ exists = true }: SingleSelfieProps): JSX.Element 
                 </span>
                 <CopyPath
                   className="bg-white p-1 text-black rounded-full"
-                  icon={<ShareIcon className="size-4 hover:text-blue-500" />}
+                  icon={<ShareIcon className="size-4 hover:text-terracotta-500" />}
                 />
               </span>
               <SelfieDate
