@@ -3,7 +3,7 @@ import Image from "next/image";
 
 import { NO_IMAGE } from "@/config";
 import {
-  isUserCardWithoutSelfie, selfieBoxShadowStyle, selfieGradientVars, selfieLcImage, selfieMyImage,
+  isUserCardWithoutSelfie, selfieBoxShadowStyle, selfieColors, selfieGradientVars, selfieLcImage, selfieMyImage,
 } from "@/functions";
 import { IClassName, ISelfie } from "@/types";
 
@@ -31,6 +31,8 @@ export const SelfieCard = ({ className = "", disabled = false, priority = false,
     return <SelfieUserCard selfie={selfie} className={className} />;
   }
 
+  const colors = selfieColors(selfie);
+
   return (
     <div
       className={classNames(
@@ -42,8 +44,8 @@ export const SelfieCard = ({ className = "", disabled = false, priority = false,
         { "pointer-events-none select-none": disabled },
       )}
       style={{
-        ...selfieGradientVars(selfie.me_color, selfie.lc_color),
-        boxShadow: selfieBoxShadowStyle(selfie.me_color),
+        ...selfieGradientVars(colors),
+        boxShadow: colors ? selfieBoxShadowStyle(colors.me.rgb) : undefined,
       }}
     >
       <SelfieHeader selfie={selfie} />
