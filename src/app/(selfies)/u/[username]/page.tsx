@@ -40,6 +40,7 @@ export default async function UserPage ({ params }: IUrlParams<"username">): Pro
         initialSelfies={userSelfies.selfies}
         header={<UserPageHeader user={userData} />}
         sticky={false}
+        empty="no selfies you can see here"
       />
     </>
   );

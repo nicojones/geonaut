@@ -25,6 +25,7 @@ export default async function HomePage (): Promise<JSX.Element> {
       initialSelfies={selfiesData.selfies}
       header="geonaut"
       fetcher={selfiesData.more ? getHomeSelfies : undefined}
+      empty="no public selfies yet"
     />
   );
 }

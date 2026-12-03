@@ -26,6 +26,7 @@ export default async function UsersPage (): Promise<JSX.Element> {
       initialSelfies={selfiesData.selfies}
       header={selfiesData.title}
       fetcher={selfiesData.more ? getLastSelfieOfUsers : undefined}
+      empty="no public selfies yet"
     />
   );
 }

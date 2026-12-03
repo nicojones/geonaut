@@ -24,6 +24,7 @@ export default async function DiscoverPage (): Promise<JSX.Element> {
       initialSelfies={selfiesData.selfies}
       header={selfiesData.title}
       fetcher={selfiesData.more ? getDiscoverSelfies : undefined}
+      empty="no selfies from people you follow"
     />
   );
 }

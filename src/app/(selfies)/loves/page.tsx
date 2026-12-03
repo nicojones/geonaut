@@ -24,6 +24,7 @@ export default async function LovesPage (): Promise<JSX.Element> {
       initialSelfies={selfiesData.selfies}
       header={selfiesData.title}
       fetcher={selfiesData.more ? getLovedSelfies : undefined}
+      empty="no loved selfies to show"
     />
   );
 }
