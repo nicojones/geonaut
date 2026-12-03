@@ -1,10 +1,10 @@
 import Link from "next/link";
 import { Fragment } from "react";
 
-import { ISelfie } from "@/types";
+import { ISelfie, ISelfieAuthor } from "@/types";
 
 interface SelfieAuthorsProps {
-  readonly selfie: Pick<ISelfie, "username" | "coauthors">;
+  readonly selfie: Pick<ISelfie, "username"> & { coauthors?: Array<Pick<ISelfieAuthor, "username">>; };
 }
 
 /**
