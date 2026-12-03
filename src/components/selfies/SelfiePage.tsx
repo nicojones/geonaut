@@ -1,3 +1,4 @@
+import { ReactNode } from "react";
 
 import { StickyHeader } from "@/components/header";
 import { ISelfie, ISelfieFetcher } from "@/types";
@@ -14,20 +15,33 @@ interface SelfiePageProps {
    */
   sticky?: boolean;
   /**
-   * One plain line shown when there are no selfies (e.g. everything is private). Placeholder until the
-   * empty states get designed.
+   * Shown instead of the list when there are no selfies the viewer may see, usually an `EmptyState`.
+   * The header shrinks so the message sits in the first screen.
    */
-  empty?: string;
+  empty?: ReactNode;
+  /**
+   * Shown at the very end of a list, instead of the "that's all folks" image.
+   */
+  end?: ReactNode;
 }
 
-export const SelfiePage = ({ header, initialSelfies, fetcher, sticky = true, empty }: SelfiePageProps): JSX.Element => {
+export const SelfiePage = (
+  { header, initialSelfies, fetcher, sticky = true, empty, end }: SelfiePageProps,
+): JSX.Element => {
+  const isEmpty = !initialSelfies.length && !fetcher;
+
   return (
     <div className="selfie-list">
-      <SelfiesAsyncLoader fetcher={fetcher} skip={initialSelfies.length}>
-        <StickyHeader sticky={sticky} header={header} />
+      <SelfiesAsyncLoader fetcher={fetcher} skip={initialSelfies.length} empty={isEmpty} end={end}>
         {
-          !initialSelfies.length && !!empty &&
-          <p className="text-center">({empty})</p>
+          isEmpty && !!empty
+            ? (
+              <div className="flex flex-col pt-[var(--header-height)]">
+                <StickyHeader sticky={false} small header={header} />
+                {empty}
+              </div>
+            )
+            : <StickyHeader sticky={sticky} header={header} />
         }
         {
           initialSelfies.map((s: ISelfie, index: number) =>

@@ -17,3 +17,4 @@ export * from "./time-ago.function";
 export * from "./parsed-date.function";
 export * from "./range.function";
 export * from "./raise-on-nullable.function";
+export * from "./auth-href.function";

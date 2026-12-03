@@ -18,6 +18,11 @@ export const middleware = (request: NextRequest): NextResponse => {
     return NextResponse.redirect(url);
   } else if (!token && isProtectedRoute) {
     url.pathname = REDIRECT_IF_UNAUTHORIZED;
+    url.search = "";
+    if (pathname !== "/auth/logout") {
+      // Come back here after signing in.
+      url.searchParams.set("next", pathname + request.nextUrl.search);
+    }
     return NextResponse.redirect(url);
   }
 

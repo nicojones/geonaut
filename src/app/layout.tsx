@@ -2,7 +2,7 @@ import "./globals.css";
 
 import { CssVarsProvider } from "@mui/joy";
 import type { Metadata } from "next";
-import { cookies, headers } from "next/headers";
+import { cookies } from "next/headers";
 import NextTopLoader from "nextjs-toploader";
 
 import { HeaderAndDrawer } from "@/components";
@@ -10,6 +10,7 @@ import { Footer, SystemModeColorCookie } from "@/components/generic";
 import { Toaster } from "@/components/shadcn";
 import { JwtTokenContextWrapper } from "@/context";
 import { getUserFromJwt } from "@/functions";
+import { isInApp } from "@/functions/server/is-in-app.function";
 import { IJwtContextAuthedOrAnonymous, IMuiThemeType, IStorageKey, IUserSettings } from "@/types";
 
 export const metadata: Metadata = {
@@ -29,13 +30,6 @@ const getAuthData = async (): Promise<IJwtContextAuthedOrAnonymous> => {
     isAuthed: !!user,
   } as IJwtContextAuthedOrAnonymous;
 };
-
-/**
- * The GeoNaut iOS app shows some pages (sign-in, upload, edit) in a sheet and adds `GeoNautApp` to
- * its user agent. There the site's header, menu and footer are hidden, so the sheet can't be used
- * to browse the rest of the site.
- */
-const isInApp = (): boolean => /\bGeoNautApp\//.test(headers().get("user-agent") ?? "");
 
 export default async function RootLayout ({
   children,

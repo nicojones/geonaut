@@ -1,7 +1,7 @@
 import { Metadata } from "next";
 import { redirect } from "next/navigation";
 
-import { SelfiePage, UserPageHeader } from "@/components";
+import { SelfiePage, UserEmptyState, UserPageHeader } from "@/components";
 import { dbGetSelfies } from "@/db/db-get-selfies.query";
 import { dbGetUserIdFromUsername } from "@/db/db-get-user-id-from-username.query";
 import { dbGetUserInfo } from "@/db/db-get-user-info.query";
@@ -40,7 +40,7 @@ export default async function UserPage ({ params }: IUrlParams<"username">): Pro
         initialSelfies={userSelfies.selfies}
         header={<UserPageHeader user={userData} />}
         sticky={false}
-        empty="no selfies you can see here"
+        empty={<UserEmptyState user={userData} />}
       />
     </>
   );

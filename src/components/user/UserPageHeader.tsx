@@ -1,11 +1,12 @@
 "use client";
 
 import { Avatar, Button, Typography } from "@mui/joy";
-import { useState } from "react";
+import Link from "next/link";
+import { useEffect, useState } from "react";
 import { toast } from "sonner";
 
 import { useJwtTokenContext } from "@/context";
-import { pluralise } from "@/functions";
+import { pluralise, signInHref } from "@/functions";
 import { IUserData } from "@/types";
 
 import { UserPageHeaderMap } from "./UserPageHeaderMap";
@@ -21,6 +22,13 @@ export const UserPageHeader = ({ user }: UserPageHeaderProps): JSX.Element => {
       ? Boolean(user.ifollow)
       : null,
   );
+  // The page re-renders after a follow from elsewhere on it (the empty state): take the new value.
+  useEffect(() => {
+    if (isAuthed && user.username !== me.username) {
+      setFollow(Boolean(user.ifollow));
+    }
+  }, [isAuthed, me?.username, user.ifollow, user.username]);
+
   const updatedFollowers: number = (user.followers - Number(user.ifollow) + Number(follow));
 
   const handleToggleFollow = (): void => {
@@ -53,6 +61,21 @@ export const UserPageHeader = ({ user }: UserPageHeaderProps): JSX.Element => {
               </Button>
             )
           }
+          {
+            // Guests can follow too, after signing in. They come back to this profile.
+            !isAuthed && (
+              <Button
+                size="sm"
+                component={Link}
+                href={signInHref(`/u/${user.username}`)}
+                color="success"
+                variant="soft"
+                sx={{ p: 0.5 }}
+              >
+                follow
+              </Button>
+            )
+          }
         </div>
         <div className="fric space-x-8 w-full">
           <Avatar src={user.avatar} alt={user.name} sx={{ width: 128, height: 128 }} variant="outlined" />
@@ -62,11 +85,11 @@ export const UserPageHeader = ({ user }: UserPageHeaderProps): JSX.Element => {
               <span>{pluralise(updatedFollowers, ["follower", "followers"])}</span>
               <span>{user.following} following</span>
             </div>
-            <p>
+            <div>
               <Typography level="body-lg" sx={{ fontWeight: "bold" }}>{user.name}</Typography>
               {" "}
               <Typography>{user.profile}</Typography>
-            </p>
+            </div>
           </div>
         </div>
         {

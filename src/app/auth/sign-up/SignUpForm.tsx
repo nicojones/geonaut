@@ -11,7 +11,12 @@ import { SignUpFormFields } from "./SignUpFormFields";
 
 const INITIAL_STATE: Partial<ISignupFormFields> = {};
 
-export const SignUpForm = (): JSX.Element => {
+interface SignUpFormProps {
+  /** Where to go after signing up, instead of the dashboard. */
+  next?: string;
+}
+
+export const SignUpForm = ({ next }: SignUpFormProps): JSX.Element => {
   const { setJwt } = useJwtTokenContext();
 
   const handleFormSubmit = (_prevState: Partial<ISignupFormFields>, data: FormData): Promise<any> => {
@@ -29,6 +34,7 @@ export const SignUpForm = (): JSX.Element => {
   return (
     <>
       <form action={formAction}>
+        {next && <input type="hidden" name="next" value={next} />}
         <SignUpFormFields errors={errors} />
       </form>
     </>

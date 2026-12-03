@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useState } from "react";
+import { ReactNode, useCallback, useEffect, useState } from "react";
 import { toast } from "sonner";
 
 import { SCROLL_PADDING } from "@/config";
@@ -13,9 +13,20 @@ interface SelfiesAsyncLoaderProps {
   fetcher?: ISelfieFetcher;
   children?: ComponentChildren;
   skip: number;
+  /**
+   * The list has nothing in it at all: show no end marker.
+   * @default false
+   */
+  empty?: boolean;
+  /**
+   * Shown at the end instead of the "that's all folks" image.
+   */
+  end?: ReactNode;
 }
 
-export const SelfiesAsyncLoader = ({ children, skip: initialSkip, fetcher }: SelfiesAsyncLoaderProps): JSX.Element => {
+export const SelfiesAsyncLoader = (
+  { children, skip: initialSkip, fetcher, empty = false, end }: SelfiesAsyncLoaderProps,
+): JSX.Element => {
   const [data, setData] = useState<ISelfiesAsyncLoad>({
     selfies: [],
     skip: initialSkip,
@@ -73,7 +84,13 @@ export const SelfiesAsyncLoader = ({ children, skip: initialSkip, fetcher }: Sel
           <SelfieCard key={s.id} selfie={s} />,
         )
       }
-      <ThatsAllFolks hidden={data.more} />
+      {
+        empty
+          ? null
+          : end && !data.more
+            ? end
+            : <ThatsAllFolks hidden={data.more} />
+      }
     </main>
   );
 };
