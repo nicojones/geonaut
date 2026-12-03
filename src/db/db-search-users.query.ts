@@ -1,35 +1,35 @@
 "use server";
+import { getViewerId } from "@/functions/server/get-viewer-id.function";
 import { ISelfieAuthor } from "@/types";
 
 import { getDbConnection } from "./db.config";
 
 /**
- * Users whose username or name starts with `query`, for the co-author picker. Public profile fields only.
+ * The user with exactly this username (case-insensitive, an optional leading "@" ignored), for the co-author picker.
+ * No name or prefix matching, so the picker can't be used to list accounts. Never the viewer themselves.
+ * Public profile fields only.
  */
-export const dbSearchUsers = async (query: string, selfId: number = 0, limit: number = 8): Promise<ISelfieAuthor[]> => {
+export const dbSearchUsers = async (query: string): Promise<ISelfieAuthor[]> => {
   "use server";
 
   const q = query.trim().replace(/^@/, "").toLowerCase();
   if (!q) {
     return [];
   }
+  const selfId = await getViewerId();
 
   const [connection, release] = await getDbConnection();
   const [results] = await connection.query(
     `
       SELECT u.id, u.username, u.name, u.profile_pic, u.profile_pic_default
       FROM users u
-      WHERE (LOWER(u.username) LIKE :prefix OR LOWER(u.name) LIKE :prefix OR LOWER(u.name) LIKE :wordPrefix)
+      WHERE LOWER(u.username) = :exact
         AND u.id <> :selfId
-      ORDER BY (LOWER(u.username) = :exact) DESC, u.username ASC
-      LIMIT :limit
+      LIMIT 1
     `,
     {
-      prefix: `${q.replace(/[%_\\]/g, "\\$&")}%`,
-      wordPrefix: `% ${q.replace(/[%_\\]/g, "\\$&")}%`,
       exact: q,
       selfId,
-      limit: Math.min(Math.max(1, limit), 20),
     },
   );
   release();

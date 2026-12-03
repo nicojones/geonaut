@@ -3,7 +3,6 @@
 import { dbGetSearchResults, ISearchResult } from "@/db/db-get-search-results.query";
 import { dbGetSelfieByHash } from "@/db/db-get-selfie-by-hash.query";
 import { dbGetUserAndLastSelfie } from "@/db/db-get-user-and-last-selfie.query";
-import { getUserFromCookie } from "@/functions/server/get-user-from-cookie.function";
 import { ISearchFindAll, ISearchResultType, ISelfie, ISelfiesData } from "@/types";
 
 export const searchAll = async (searchQuery: string): Promise<ISearchResult[]> => {
@@ -26,7 +25,6 @@ export async function getSearchResults (
   limit: number = 10,
 ): Promise<ISearchFindAll & ISelfiesData> {
   "use server";
-  const loggedInUser = await getUserFromCookie();
 
   if (!search) {
     return {
@@ -53,7 +51,7 @@ export async function getSearchResults (
     });
   } else if (resultCount === 1 && type === "all") {
     const result: ISearchResult = searchResults[0];
-    if (result.hash === "") {
+    if (result.type === "user") {
       return ({
         redirect: `/u/${result.username as string}`,
         selfies: [],
@@ -77,17 +75,18 @@ export async function getSearchResults (
     } else {
       const final = await Promise.all(
         searchResults.map(async result => {
-          if (result.hash === "0") {
-            return await dbGetUserAndLastSelfie(result.username as string, loggedInUser?.id ?? 0);
+          // The privacy check happens again inside each query, with the viewer from the cookie.
+          if (result.type === "user") {
+            return await dbGetUserAndLastSelfie(result.username as string);
           } else {
-            return await dbGetSelfieByHash(result.hash as string, loggedInUser?.id ?? 0);
+            return await dbGetSelfieByHash((result.active_hash ? result.active_hash : result.hash) as string);
           }
         }),
       );
 
       return ({
         selfies: final.filter(Boolean) as ISelfie[],
-        more: final.length >= limit,
+        more: searchResults.length >= limit,
       });
     }
   }

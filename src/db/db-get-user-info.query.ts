@@ -1,11 +1,17 @@
 "use server";
+import { getViewerId } from "@/functions/server/get-viewer-id.function";
 import { IUserData } from "@/types";
 
 import { getDbConnection } from "./db.config";
-import { authoredBySql } from "./selfie-authors.sql";
+import { authoredBySql, canSeeSql } from "./selfie-authors.sql";
 
-export const dbGetUserInfo = async (selfId: number, userId: number): Promise<IUserData> => {
+/**
+ * Profile header data of `userId`. The post count only counts selfies the viewer (from the cookie) may see.
+ */
+export const dbGetUserInfo = async (userId: number): Promise<IUserData> => {
   "use server";
+
+  const selfId = await getViewerId();
 
   const [connection, release] = await getDbConnection();
 
@@ -17,9 +23,10 @@ export const dbGetUserInfo = async (selfId: number, userId: number): Promise<IUs
         UNION
         -- the user's own selfies (any state, as before) + visible ones they're an approved co-author of
         SELECT 0 AS followers, 0 AS following, CAST(COUNT(s.id) as UNSIGNED) AS pictures FROM selfies s
-        WHERE s.user_id = :userId OR (s.visible = 1 AND ${authoredBySql("s", "userId")})
+        WHERE (s.user_id = :userId OR (s.visible = 1 AND ${authoredBySql("s", "userId")}))
+          AND ${canSeeSql("s", "selfId")}
     ) a
-  `, { userId });
+  `, { userId, selfId });
 
   const userFollowersInfo: IUserData = (userFollowersInfoResult as any[])[0];
 

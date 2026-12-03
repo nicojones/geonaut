@@ -4,7 +4,7 @@ import { UserGroupIcon } from "@heroicons/react/16/solid";
 import { Autocomplete, AutocompleteOption, Avatar, Chip, FormControl, FormHelperText, FormLabel, ListItemContent, ListItemDecorator, Typography } from "@mui/joy";
 import { useMemo, useRef, useState } from "react";
 
-import { useEditSelfieContext, useJwtTokenContext } from "@/context";
+import { useEditSelfieContext } from "@/context";
 import { dbSearchUsers } from "@/db/db-search-users.query";
 import { ISelfieAuthor } from "@/types";
 
@@ -23,7 +23,6 @@ const STATUS_LABEL: Record<NonNullable<ISelfieAuthor["status"]>, string> = {
  */
 export const EditSelfieCoauthors = (): JSX.Element => {
   const { data, setSelfieData } = useEditSelfieContext();
-  const { user } = useJwtTokenContext();
   const isCreator = data.is_creator ?? true;
 
   // Everyone we know details for, by username: the people tagged when the page loaded + anyone picked since
@@ -53,7 +52,7 @@ export const EditSelfieCoauthors = (): JSX.Element => {
     }
     searchDebounceRef.current = setTimeout(() => {
       setLoading(true);
-      dbSearchUsers(q, user?.id ?? 0)
+      dbSearchUsers(q)
         .then(setOptions)
         .catch(() => setOptions([]))
         .finally(() => setLoading(false));
@@ -80,7 +79,7 @@ export const EditSelfieCoauthors = (): JSX.Element => {
       </FormLabel>
       <Autocomplete
         multiple
-        placeholder={value.length ? "" : "search people by @username"}
+        placeholder={value.length ? "" : "add people by their exact @username"}
         startDecorator={<UserGroupIcon className="size-4" />}
         value={value}
         options={options.filter(o => !unavailable.has(o.username))}
@@ -91,7 +90,7 @@ export const EditSelfieCoauthors = (): JSX.Element => {
         getOptionLabel={o => `@${o.username}`}
         getOptionKey={o => o.username}
         isOptionEqualToValue={(o, v) => o.username === v.username}
-        noOptionsText="nobody found"
+        noOptionsText="nobody with that exact username"
         renderOption={(props, option) => (
           <AutocompleteOption {...props}>
             <ListItemDecorator>

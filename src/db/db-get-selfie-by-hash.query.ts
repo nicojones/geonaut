@@ -1,17 +1,22 @@
 "use server";
 import { decode } from "html-entities";
 
+import { getViewerId } from "@/functions/server/get-viewer-id.function";
 import { ISelfie } from "@/types";
 
 import { getDbConnection } from "./db.config"; // Adjust the import path as necessary
-import { attachCoauthors, authoredBySql } from "./selfie-authors.sql";
+import { attachCoauthors, authoredBySql, canSeeSql } from "./selfie-authors.sql";
 
+/**
+ * One selfie by its active hash, or null when it doesn't exist or the viewer (from the cookie) may not see it.
+ */
 export const dbGetSelfieByHash = async (
   hash: string,
-  selfId: number | false = false,
   fetchLongDesc: boolean = false,
 ): Promise<ISelfie | null> => {
   "use server";
+
+  const selfId = await getViewerId();
 
   const [connection, release] = await getDbConnection();
   let query = "";
@@ -30,9 +35,10 @@ export const dbGetSelfieByHash = async (
         COALESCE(lc.loves, 0) AS loves
       FROM selfies_with_user s
       LEFT JOIN love l ON (s.id = l.selfie_id AND :selfId = l.user_id)
-      LEFT JOIN follow f ON s.user_id = f.followed
+      LEFT JOIN follow f ON (s.user_id = f.followed AND f.follower = :selfId)
       LEFT JOIN love_count lc ON lc.selfie_id = s.id
       WHERE s.active_hash = :hash
+        AND ${canSeeSql("s", "selfId")}
       LIMIT 1
     `;
     params.selfId = selfId;
@@ -47,6 +53,7 @@ export const dbGetSelfieByHash = async (
       LEFT JOIN users u ON s.user_id = u.id
       LEFT JOIN love_count lc ON lc.selfie_id = s.id
       WHERE s.active_hash = :hash
+        AND s.is_public = 1
       LIMIT 1
     `;
   }

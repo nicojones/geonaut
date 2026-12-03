@@ -1,5 +1,5 @@
 import { ArrowRightStartOnRectangleIcon, PaperAirplaneIcon, TrashIcon } from "@heroicons/react/16/solid";
-import { Button, FormControl, FormHelperText, FormLabel, Input, Typography } from "@mui/joy";
+import { Button, FormControl, FormHelperText, FormLabel, Input, Switch, Typography } from "@mui/joy";
 import dynamic from "next/dynamic";
 import { useRouter } from "next/navigation";
 import { ChangeEvent, useCallback, useState } from "react";
@@ -8,6 +8,7 @@ import { useEditSelfieContext, useJwtTokenContext } from "@/context";
 import { deleteSelfie, getCoords, leaveSelfie } from "@/functions";
 import { generateCoordinateNoise } from "@/functions/selfies/generate-coordinate-noise.function";
 import { IEditSelfieCoords, ISelfieEdit } from "@/types";
+import { apiBoolean } from "@/validators";
 
 import { EditSelfieCustomUrl } from "./EditSelfieCustomUrl";
 import { EditSelfieDescriptionField } from "./EditSelfieDescriptionField";
@@ -31,6 +32,8 @@ export const EditSelfieFormFields = ({ onPublish }: EditSelfieFormFieldsProps): 
   const { data, errors, setSelfieData, hasImages, markers } = useEditSelfieContext();
   const [mapCoords, setMapCoords] = useState<IEditSelfieCoords>({ lat: data.selfie.lat, lng: data.selfie.lng });
   const dateFromPicture: string | undefined = hasImages?.me ? data.images.me.date : data.images.lc.date;
+  const isCreator = data.is_creator ?? true;
+  const isPublic = apiBoolean(data.selfie.is_public);
 
   const handleValueChange = (key: keyof ISelfieEdit):
   ((event: ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => void) => {
@@ -171,6 +174,28 @@ export const EditSelfieFormFields = ({ onPublish }: EditSelfieFormFieldsProps): 
         changeStyleOnDragTo="streets"
       />
       <EditSelfieCoauthors />
+      <FormControl
+        disabled={!isCreator}
+        sx={{ flexDirection: "row", alignItems: "center", justifyContent: "space-between" }}
+      >
+        <div>
+          <FormLabel>public</FormLabel>
+          <FormHelperText>
+            {
+              isCreator
+                ? (isPublic
+                  ? "everyone can see this selfie, even without an account."
+                  : "only you, your co-authors and your followers can see this selfie.")
+                : "only the person who created this selfie can change who sees it."
+            }
+          </FormHelperText>
+        </div>
+        <Switch
+          checked={isPublic}
+          disabled={!isCreator}
+          onChange={e => setSelfieData({ is_public: e.target.checked })}
+        />
+      </FormControl>
       <EditSelfieDescriptionField
         value={data.selfie.description}
         onChange={v => setSelfieData({ description: v })}
@@ -185,7 +210,7 @@ export const EditSelfieFormFields = ({ onPublish }: EditSelfieFormFieldsProps): 
         publish
       </Button>
       {
-        (data.is_creator ?? true)
+        isCreator
           ? (
             <Button
               startDecorator={<TrashIcon className="size-4" />}

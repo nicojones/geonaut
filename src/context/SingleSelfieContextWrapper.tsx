@@ -16,7 +16,7 @@ interface SingleSelfieContextWrapperProps {
 
 export const SingleSelfieContextWrapper = ({ children, initialData }: SingleSelfieContextWrapperProps): JSX.Element => {
   const [selfie, setSelfie] = useState<ISelfie>(initialData);
-  const { api, user } = useJwtTokenContext();
+  const { api } = useJwtTokenContext();
   const [prevNext, setPrevNext] = useState<ISelfiePrevNext>({ prev: null, next: null });
   const { prev, next } = prevNext;
 
@@ -30,7 +30,7 @@ export const SingleSelfieContextWrapper = ({ children, initialData }: SingleSelf
       window.history.pushState(null, "", `/s/${hash}`);
       return;
     }
-    dbGetSelfieByHash(hash, user?.id, true)
+    dbGetSelfieByHash(hash, true)
       .then(s => {
         if (s) {
           selfieStore.current[s.hash] = s;
@@ -40,7 +40,7 @@ export const SingleSelfieContextWrapper = ({ children, initialData }: SingleSelf
           throw new Error(`No selfie with hash ${hash}`);
         }
       });
-  }, [user?.id]);
+  }, []);
 
   useEffect(() => {
     const abortController = new AbortController();

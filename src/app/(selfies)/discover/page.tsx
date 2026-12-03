@@ -3,7 +3,6 @@ import { Metadata } from "next";
 import { SelfiePage } from "@/components";
 import { dbGetFollowedSelfies } from "@/db/db-get-followed-selfies.query";
 import { selfieResults } from "@/functions";
-import { getUserFromCookie } from "@/functions/server/get-user-from-cookie.function";
 import { ISelfiesData } from "@/types";
 
 export const metadata: Metadata = {
@@ -13,8 +12,7 @@ export const metadata: Metadata = {
 
 async function getDiscoverSelfies (start: number): Promise<ISelfiesData> {
   "use server";
-  const user = await getUserFromCookie();
-  const result = await dbGetFollowedSelfies({ selfId: user?.id, skip: start, limit: 10 });
+  const result = await dbGetFollowedSelfies({ skip: start, limit: 10 });
   return selfieResults(result, 10, "discover");
 }
 
@@ -26,6 +24,7 @@ export default async function DiscoverPage (): Promise<JSX.Element> {
       initialSelfies={selfiesData.selfies}
       header={selfiesData.title}
       fetcher={selfiesData.more ? getDiscoverSelfies : undefined}
+      empty="no selfies from people you follow"
     />
   );
 }

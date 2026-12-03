@@ -1,7 +1,9 @@
 "use server";
+import { getViewerId } from "@/functions/server/get-viewer-id.function";
 import { ISearchResultType } from "@/types";
 
 import { getDbConnection } from "./db.config";
+import { canSeeSql } from "./selfie-authors.sql";
 
 export interface ISearchResult {
   type: ISearchResultType;
@@ -11,6 +13,11 @@ export interface ISearchResult {
   added_on: string;
 }
 
+/**
+ * Search hits of one type. Selfie, location and date hits only include selfies the viewer (from the cookie) may see.
+ * User hits match the exact username (case-insensitive, an optional leading "@" ignored), never the name, and come
+ * back even when the viewer can't see any of that user's selfies: that's how people find an all-private account.
+ */
 export const dbGetSearchResults = async (
   type: ISearchResultType,
   searchQuery: string,
@@ -19,6 +26,7 @@ export const dbGetSearchResults = async (
 ): Promise<ISearchResult[]> => {
   "use server";
 
+  const viewerId = await getViewerId();
   const searchQueryLower = searchQuery.toLowerCase();
   let query = "";
   let params: Record<string, any> = {};
@@ -41,11 +49,15 @@ export const dbGetSearchResults = async (
           )
           ORDER BY added_on DESC
         ) sout
+        INNER JOIN selfies cs ON cs.id = sout.id
+        WHERE ${canSeeSql("cs", "viewerId")}
+        ORDER BY sout.added_on DESC
         LIMIT :start, :limit
       `;
       params = {
         qAprox: `%${searchQueryLower}%`,
         q: searchQueryLower,
+        viewerId,
         start,
         limit,
       };
@@ -53,16 +65,13 @@ export const dbGetSearchResults = async (
 
     case "user":
       query = `
-        SELECT 'user' as type, u.username, '' as hash, '' as active_hash, s.added_on
+        SELECT 'user' as type, u.username, '' as hash, '' as active_hash, '' as added_on
         FROM users u
-        LEFT JOIN selfies_added_on s ON u.id = s.user_id
-        WHERE u.username LIKE :userQuery
-        OR u.name LIKE :userQuery
-        GROUP BY u.username, s.added_on, hash, active_hash
+        WHERE LOWER(u.username) = LOWER(:username)
         LIMIT :start, :limit
       `;
       params = {
-        userQuery: `${searchQueryLower}%`,
+        username: searchQuery.trim().replace(/^@/, ""),
         start,
         limit,
       };
@@ -73,10 +82,12 @@ export const dbGetSearchResults = async (
         SELECT 'location' as type, '' as username, s.hash, s.active_hash, s.added_on
         FROM selfies_with_user s
         WHERE s.selfie_place LIKE :qAprox
+          AND ${canSeeSql("s", "viewerId")}
         LIMIT :start, :limit
       `;
       params = {
         qAprox: `%${searchQueryLower}%`,
+        viewerId,
         start,
         limit,
       };
@@ -95,11 +106,13 @@ export const dbGetSearchResults = async (
         SELECT 'date' as type, '' as username, s.hash, s.active_hash, s.added_on
         FROM selfies_with_user s
         WHERE MONTH(s.selfie_date) = :month AND YEAR(s.selfie_date) = :year
+          AND ${canSeeSql("s", "viewerId")}
         LIMIT :start, :limit
       `;
       params = {
         month,
         year,
+        viewerId,
         start,
         limit,
       };
