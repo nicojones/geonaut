@@ -21,9 +21,11 @@ export const dbGetUserInfo = async (userId: number): Promise<IUserData> => {
         UNION
         SELECT 0 AS followers, CAST(COUNT(f.followed) as UNSIGNED) AS following, 0 AS pictures FROM follow f WHERE f.follower = :userId
         UNION
-        -- the user's own selfies (any state, as before) + visible ones they're an approved co-author of
+        -- published selfies the user is an author of (creator or approved co-author) that the viewer may see: the
+        -- same posts the profile lists below it. Hidden ones and unfinished drafts do not count (as in the PHP API).
+        -- No apostrophes in these comments: the named-placeholder parser reads one as an open string.
         SELECT 0 AS followers, 0 AS following, CAST(COUNT(s.id) as UNSIGNED) AS pictures FROM selfies s
-        WHERE (s.user_id = :userId OR (s.visible = 1 AND ${authoredBySql("s", "userId")}))
+        WHERE s.visible = 1 AND ${authoredBySql("s", "userId")}
           AND ${canSeeSql("s", "selfId")}
     ) a
   `, { userId, selfId });
