@@ -10,11 +10,13 @@ import { CSSProperties, KeyboardEvent, useEffect, useRef } from "react";
 import { SelfieAuthors } from "@/components/selfies/SelfieAuthors";
 import { SelfieDate } from "@/components/selfies/SelfieDate";
 import { useJwtTokenContext } from "@/context";
-import { selfieBoxShadowStyle, selfieGradientVars, selfieLcImage, selfieMyImage, selfieTextColor, timeAgo } from "@/functions";
+import { ISelfieColors, selfieBoxShadowStyle, selfieColors, selfieGradientVars, selfieInk, selfieLcImage, selfieMyImage, timeAgo } from "@/functions";
 import { useTagResponse } from "@/functions/selfies/use-tag-response.hook";
 import { IPendingTag } from "@/types";
 
 import { TagAnswerButton } from "./TagAnswerButton";
+
+const NO_COLORS: ISelfieColors = { me: { rgb: "128,128,128", brightness: 128 }, lc: { rgb: "128,128,128", brightness: 128 } };
 
 interface PendingTagCardProps {
   tag: IPendingTag;
@@ -47,13 +49,15 @@ export const PendingTagCard = ({ tag }: PendingTagCardProps): JSX.Element => {
     }
   };
 
+  // The answer buttons are drawn in the card's own colours, so a post without any gets a plain grey card.
+  const colors = selfieColors(tag) ?? NO_COLORS;
   const style: CSSProperties & Record<`--${string}`, string> = {
-    ...selfieGradientVars(tag.me_color, tag.lc_color),
-    "--card-lc": `rgb(${tag.lc_color})`,
+    ...selfieGradientVars(colors),
+    "--card-lc": `rgb(${colors.lc.rgb})`,
     // Ink for text over each end of the gradient
-    "--ink-me": selfieTextColor(tag),
-    "--ink-lc": selfieTextColor(tag, "lc"),
-    boxShadow: selfieBoxShadowStyle(tag.me_color),
+    "--ink-me": selfieInk(colors.me),
+    "--ink-lc": selfieInk(colors.lc),
+    boxShadow: selfieBoxShadowStyle(colors.me.rgb),
   };
 
   return (

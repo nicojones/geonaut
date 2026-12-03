@@ -3,6 +3,7 @@ import { Metadata } from "next";
 import { ISelfie } from "@/types";
 
 import { selfieCpImage } from "./selfie-image.function";
+import { selfieColors } from "./selfie-styles.function";
 
 export const selfieMetadata = (selfie: ISelfie): Metadata => ({
   title: selfie.title + " - geonaut",
@@ -26,6 +27,6 @@ export const selfieMetadata = (selfie: ISelfie): Metadata => ({
     }],
   },
   other: {
-    "theme-color": `rgb(${selfie.me_color})`,
+    "theme-color": `rgb(${(selfieColors(selfie)?.me.rgb ?? "255,255,255")})`,
   },
 });

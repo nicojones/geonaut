@@ -11,7 +11,7 @@ import { CommentList, EditSelfieButton, LoveSelfie, SelfieAuthors, SelfieDate } 
 import { CopyPath } from "@/components/generic";
 import { NO_IMAGE } from "@/config";
 import { useSingleSelfieContext } from "@/context/single-selfie.context";
-import { selfieGradientVars, selfieLcImage, selfieMyImage, selfiePin, selfieTextColor } from "@/functions";
+import { selfieColors, selfieGradientVars, selfieLcImage, selfieMyImage, selfiePin, selfieTextColor } from "@/functions";
 import { IMapPin } from "@/types";
 
 import { SelfiePrevNext } from "./SelfiePrevNext";
@@ -43,7 +43,7 @@ export const SingleSelfie = ({ exists = true }: SingleSelfieProps): JSX.Element 
         "bg-[linear-gradient(to_bottom,var(--selfie-me),var(--selfie-lc))]",
         "lg:bg-[linear-gradient(to_right,var(--selfie-me),var(--selfie-lc))]",
       )}
-      style={selfieGradientVars(selfie.me_color, selfie.lc_color)}
+      style={selfieGradientVars(selfieColors(selfie))}
     >
       <div className="flex flex-col mx-auto w-[calc(100vw-100px)] md:w-[calc(100vw-200px)] lg:w-[calc(100vw-300px)]">
         <div
