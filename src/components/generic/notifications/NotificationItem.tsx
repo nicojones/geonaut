@@ -44,8 +44,8 @@ export const NotificationItem = ({ notification: n }: NotificationItemProps): JS
           </span>
           <div
             className={classNames(
-              "rounded-full w-3 aspect-square border border-blue-600",
-              { "bg-blue-600": !read },
+              "rounded-full w-3 aspect-square border border-terracotta-600",
+              { "bg-terracotta-600": !read },
             )}
           />
         </div>

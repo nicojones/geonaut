@@ -2,8 +2,8 @@
 name: geonaut
 description: a travel log of you, and what you see, pinned to where it was taken
 colors:
-  brand-purple: "#8E44AD"
-  joy-blue: "#0B6BCB"
+  brand-terracotta: "#B4532A"
+  terracotta-light: "#E59A79"
   follow-green: "#1F7A1F"
   paper: "#FAFAFA"
   slate-night: "#323232"
@@ -63,7 +63,7 @@ spacing:
   feed-gap: "192px"
 components:
   button-primary:
-    backgroundColor: "{colors.brand-purple}"
+    backgroundColor: "{colors.brand-terracotta}"
     textColor: "{colors.snow}"
     rounded: "{rounded.control}"
     padding: "6px 16px"
@@ -101,14 +101,15 @@ The site is built on MUI Joy and Tailwind with Mulish as its only typeface, in a
 - The photos' own colours tint the card (gradient plus glow); product UI stays neutral.
 - Square content corners; only avatars and the logo are round.
 - One typeface (Mulish), all-lowercase product copy, short sentences.
-- One accent (brand purple) for the main action; green only for follow.
+- One accent (terracotta) for the main action and links; green only for follow.
 
 ## Colors
 
 The palette is near-neutral by design: two grounds, two inks, and one brand accent, because each selfie brings its own colour.
 
 ### Primary
-- **Geonaut Purple** (#8E44AD): the brand accent. It goes on the one primary action in a view, such as "create an account", "sign in or create an account" or "upload a selfie". It is the iOS app's tint, and the site should converge on it. Today the site still renders Joy's stock **Joy Blue** (#0B6BCB) on solid buttons; treat that as drift to replace, not as a second accent.
+- **Geonaut Terracotta** (#B4532A): the brand accent, the warm opposite of the sky, sea and greenery that fill most selfies. It goes on the one primary action in a view, such as "create an account", "sign in or create an account" or "upload a selfie", and it's the iOS app's tint too. It is Joy's `primary` palette (`src/config/theme.ts`, 50–900, with 500 as the solid button colour in both themes; white text is 4.99:1), so focus rings and Joy's primary variants follow it. It also colours text links (`.is-link`), the top loading bar and the unread-notification dot.
+- **Terracotta Light** (#E59A79, Joy `primary.300`): terracotta as text in dark mode (links on #323232, 5.64:1). Plain #B4532A text is too dark there.
 
 ### Secondary
 - **Follow Green** (#1F7A1F): only on follow actions (the profile header's "follow" and the empty profile's "follow @x"). It signals the social action that reveals private selfies. The header uses Joy's soft green variant.
@@ -124,7 +125,7 @@ The palette is near-neutral by design: two grounds, two inks, and one brand acce
 ### Named Rules
 **The Borrowed Colour Rule.** Colour comes from the photos. A selfie's gradient (`--selfie-me` → `--selfie-lc`) and glow are its colour; product UI never adds decorative colour on top of a photo.
 
-**The One Accent Rule.** Brand purple appears on at most one control per view. Follow green is reserved for following. Joy blue is legacy, not a choice.
+**The One Accent Rule.** Terracotta appears on at most one solid control per view, plus links. Follow green is reserved for following. No other blue or purple exists in the UI.
 
 ## Typography
 
@@ -181,10 +182,10 @@ Used when a feed is empty (`/`, `/users`, `/discover`, `/loves`) and for a hidde
 
 ### Buttons
 - **Shape:** Joy's stock radius (6px).
-- **Primary:** solid brand purple (today Joy blue; see Colors), white text. One per view, for the action that is the point of the state.
+- **Primary:** solid terracotta (#B4532A in both themes), white text. One per view, for the action that is the point of the state.
 - **Outlined neutral:** the secondary action next to a primary one (first run: "sign in").
 - **Follow:** solid or soft follow green. "follow" turns into "following" (soft neutral) once tapped.
-- **Quiet link:** an underlined text link at 70% opacity ("just look around"), or the blue `.is-link` style for in-text links ("see discover", "sign in to see more").
+- **Quiet link:** an underlined text link at 70% opacity ("just look around"), or the terracotta `.is-link` style (#B4532A, #E59A79 in dark) for in-text links ("see discover", "sign in to see more").
 
 ### Navigation
 - **Top bar:** the hamburger opens a left drawer (search, all selfies, discover and loved when signed in, users). The planet logo goes to `/` for guests and `/dashboard` for members. The avatar opens a right drawer (notifications, dashboard, upload, settings, log out); a guest sees a faint user icon that links to sign-in.
@@ -209,7 +210,7 @@ nico's round avatar (88px), the "hi, i'm nico." greeting (Headline), three story
 ### Don't:
 - **Don't** use badge or pill UI for status, counts or tags; use plain text.
 - **Don't** put a heading above an empty section; the page's own title stays and the message speaks for itself.
-- **Don't** add a second accent: brand purple is the accent, follow green is only for following, and Joy blue is drift to remove.
+- **Don't** add a second accent: terracotta is the accent, follow green is only for following, and no Tailwind `blue-*` or Joy stock blue belongs in the UI.
 - **Don't** confirm that a private selfie exists: a hidden selfie uses exactly the same state as a missing one.
 - **Don't** add rounded cards or containers around content, or nest cards.
 - **Don't** add shadows to UI surfaces; only selfies glow.

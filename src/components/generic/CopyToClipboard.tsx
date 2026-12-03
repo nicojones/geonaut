@@ -81,7 +81,7 @@ export const CopyToClipboard = ({
         (
           copied
             ? <CheckIcon className="size-4 text-green-500" />
-            : (props.icon ?? <ClipboardIcon className="size-4 hover:text-blue-500" />)
+            : (props.icon ?? <ClipboardIcon className="size-4 hover:text-terracotta-500" />)
         )
       }
       {

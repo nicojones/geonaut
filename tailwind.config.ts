@@ -9,6 +9,14 @@ const config: Config = {
   ],
   theme: {
     extend: {
+      colors: {
+        // The one accent; same values as src/config/theme.ts and the iOS AccentColor.
+        terracotta: {
+          300: "#E59A79",
+          500: "#B4532A",
+          600: "#974422",
+        },
+      },
       backgroundImage: {
         "gradient-radial": "radial-gradient(var(--tw-gradient-stops))",
         "gradient-conic":
