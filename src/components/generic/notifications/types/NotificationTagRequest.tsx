@@ -43,7 +43,14 @@ export const NotificationTagRequest = ({ notification: n }: NotificationTagReque
       <span className="text-sm">
         <Link href={`/u/${n.username}`} className="font-bold cursor-pointer hover:underline" onClick={stop}>{n.name}</Link>
         {" "}says you were there:{" "}
-        <Link href={`/s/${n.active_hash}`} className="font-bold cursor-pointer hover:underline" onClick={stop}>{n.title}</Link>
+        {/* Until they say yes, a private post is hidden from the person tagged on it: its page would be "not found".
+            The pending tags page shows the request like the post. */}
+        <Link
+          href={state === "approved" ? `/s/${n.active_hash}` : "/dashboard/tags"}
+          className="font-bold cursor-pointer hover:underline"
+          onClick={stop}
+        >{n.title}
+        </Link>
       </span>
       {
         state === "approved" &&
