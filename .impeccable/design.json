@@ -1,0 +1,272 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-03T22:41:53Z",
+  "title": "Design System: geonaut (website)",
+  "extensions": {
+    "colorMeta": {
+      "brand-purple": {
+        "role": "primary",
+        "displayName": "Geonaut Purple",
+        "canonical": "#8E44AD",
+        "tonalRamp": [
+          "#2A1D30",
+          "#482C53",
+          "#663979",
+          "#8644A2",
+          "#A56ABE",
+          "#BD99CC",
+          "#D8C8DF",
+          "#F3F0F5"
+        ]
+      },
+      "joy-blue": {
+        "role": "primary",
+        "displayName": "Joy Blue (legacy drift)",
+        "canonical": "#0B6BCB",
+        "tonalRamp": [
+          "#12263A",
+          "#184068",
+          "#18599B",
+          "#1273D4",
+          "#3D94EB",
+          "#7EB2E7",
+          "#BCD4EB",
+          "#EDF2F8"
+        ]
+      },
+      "follow-green": {
+        "role": "secondary",
+        "displayName": "Follow Green",
+        "canonical": "#1F7A1F",
+        "tonalRamp": [
+          "#193319",
+          "#255A25",
+          "#2E852E",
+          "#33B333",
+          "#5ACD5A",
+          "#90D590",
+          "#C4E3C4",
+          "#EFF6EF"
+        ]
+      },
+      "paper": {
+        "role": "neutral",
+        "displayName": "Paper",
+        "canonical": "#FAFAFA",
+        "tonalRamp": [
+          "#262626",
+          "#404040",
+          "#595959",
+          "#737373",
+          "#949494",
+          "#B2B2B2",
+          "#D4D4D4",
+          "#F2F2F2"
+        ]
+      },
+      "slate-night": {
+        "role": "neutral",
+        "displayName": "Slate Night",
+        "canonical": "#323232",
+        "tonalRamp": [
+          "#262626",
+          "#404040",
+          "#595959",
+          "#737373",
+          "#949494",
+          "#B2B2B2",
+          "#D4D4D4",
+          "#F2F2F2"
+        ]
+      },
+      "emboss-gray": {
+        "role": "neutral",
+        "displayName": "Emboss Gray",
+        "canonical": "#BBBBBB",
+        "tonalRamp": [
+          "#262626",
+          "#404040",
+          "#595959",
+          "#737373",
+          "#949494",
+          "#B2B2B2",
+          "#D4D4D4",
+          "#F2F2F2"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Page titles and a selfie's title on its card."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "The first-run greeting and dashboard section heads."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Selfie subtitles, auth card titles, user names on user cards."
+      },
+      "title-sm": {
+        "displayName": "Title Small",
+        "purpose": "Empty-state titles."
+      },
+      "body-lg": {
+        "displayName": "Body Large",
+        "purpose": "The first-run story; max 34rem."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Running text and empty-state bodies."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Metadata, quiet links, counts."
+      }
+    },
+    "shadows": [
+      {
+        "name": "selfie-glow",
+        "value": "0 1px 60px 20px rgb(<me_color>)",
+        "purpose": "Every selfie card, coloured per photo."
+      },
+      {
+        "name": "print-inset",
+        "value": "border: 2px solid #fff; box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1)",
+        "purpose": "The 'me' photo laid over the landscape on phones."
+      }
+    ],
+    "motion": [
+      {
+        "name": "first-run-rise",
+        "value": "700ms cubic-bezier(0.16, 1, 0.3, 1); from opacity 0.35, translateY(8px)",
+        "purpose": "The first-run note settles in once; off under prefers-reduced-motion."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "sm",
+        "value": "640px"
+      },
+      {
+        "name": "md",
+        "value": "768px"
+      },
+      {
+        "name": "lg",
+        "value": "1024px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "The one main action of a view.",
+      "html": "<button class=\"ds-btn-primary\">create an account</button>",
+      "css": ".ds-btn-primary{background:#8E44AD;color:#fff;border:0;border-radius:6px;padding:6px 16px;min-height:44px;font:600 16px Mulish,-apple-system,Roboto,sans-serif;cursor:pointer;transition:background .15s}.ds-btn-primary:hover{background:#7A3A95}.ds-btn-primary:focus-visible{outline:2px solid #8E44AD;outline-offset:2px}"
+    },
+    {
+      "name": "Outlined Button",
+      "kind": "button",
+      "refersTo": "button-outlined",
+      "description": "The secondary action next to a primary one.",
+      "html": "<button class=\"ds-btn-outlined\">sign in</button>",
+      "css": ".ds-btn-outlined{background:transparent;color:#32383E;border:1px solid #CDD7E1;border-radius:6px;padding:6px 16px;min-height:44px;font:600 16px Mulish,-apple-system,Roboto,sans-serif;cursor:pointer}.ds-btn-outlined:hover{background:#F0F4F8}.ds-btn-outlined:focus-visible{outline:2px solid #8E44AD;outline-offset:2px}"
+    },
+    {
+      "name": "Follow Button",
+      "kind": "button",
+      "refersTo": "button-follow",
+      "description": "Follow a person; reveals their private selfies.",
+      "html": "<button class=\"ds-btn-follow\">follow @nico</button>",
+      "css": ".ds-btn-follow{background:#1F7A1F;color:#fff;border:0;border-radius:6px;padding:6px 16px;min-height:36px;font:600 14px Mulish,-apple-system,Roboto,sans-serif;cursor:pointer}.ds-btn-follow:hover{background:#136C13}.ds-btn-follow:focus-visible{outline:2px solid #1F7A1F;outline-offset:2px}"
+    },
+    {
+      "name": "Quiet Link",
+      "kind": "custom",
+      "description": "A low-key way past a nudge.",
+      "html": "<button class=\"ds-quiet\">just look around</button>",
+      "css": ".ds-quiet{background:none;border:0;padding:8px 0;color:inherit;opacity:.7;text-decoration:underline;text-underline-offset:4px;font:400 16px Mulish,-apple-system,Roboto,sans-serif;cursor:pointer;transition:opacity .15s}.ds-quiet:hover{opacity:1}"
+    },
+    {
+      "name": "Empty State (ghost card)",
+      "kind": "card",
+      "refersTo": "empty-ghost-card",
+      "description": "A faint square silhouette of a selfie card with one message and at most one action.",
+      "html": "<div class=\"ds-ghost\"><div class=\"ds-ghost-panes\"><i></i><i></i></div><div class=\"ds-ghost-msg\"><strong>nothing public yet</strong><span>most selfies here are private. people who follow their authors can see them.</span><button>sign in or create an account</button></div></div>",
+      "css": ".ds-ghost{position:relative;max-width:640px;font-family:Mulish,-apple-system,Roboto,sans-serif}.ds-ghost-panes{display:flex}.ds-ghost-panes i{flex:1;aspect-ratio:4/3;background:rgba(0,0,0,.04)}.ds-ghost-panes i+i{border-left:1px solid rgba(0,0,0,.04)}.ds-ghost-msg{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;text-align:center;padding:0 24px}.ds-ghost-msg strong{font-size:18px;font-weight:600}.ds-ghost-msg span{font-size:16px;color:#555E68;max-width:24rem}.ds-ghost-msg button{margin-top:12px;background:#8E44AD;color:#fff;border:0;border-radius:6px;padding:6px 16px;font:600 14px inherit;cursor:pointer}.ds-ghost-msg button:hover{background:#7A3A95}"
+    },
+    {
+      "name": "Selfie Card",
+      "kind": "card",
+      "description": "The two windows: header over the gradient, two photos, glow in the 'me' colour.",
+      "html": "<article class=\"ds-selfie\" style=\"--me:rgb(120,90,70);--lc:rgb(70,110,140)\"><header><strong>trying a cadillac</strong><span>aussersihl, switzerland · 7 jun 2024</span></header><div class=\"ds-selfie-photos\"><i></i><i></i></div></article>",
+      "css": ".ds-selfie{max-width:640px;background:linear-gradient(to right,var(--me),var(--lc));box-shadow:0 1px 60px 20px var(--me);color:#eee;font-family:Mulish,-apple-system,Roboto,sans-serif}.ds-selfie header{display:flex;flex-direction:column;gap:4px;padding:16px}.ds-selfie strong{font-size:28px;font-weight:700}.ds-selfie span{font-size:14px}.ds-selfie-photos{display:flex}.ds-selfie-photos i{flex:1;aspect-ratio:4/3;background:#CCC}"
+    },
+    {
+      "name": "User Card (no photo)",
+      "kind": "card",
+      "refersTo": "user-card-no-photo",
+      "description": "A user search hit whose selfies the viewer can't see.",
+      "html": "<a class=\"ds-usercard\" href=\"#\"><svg width=\"40\" height=\"40\" viewBox=\"0 0 16 16\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M8 8a3 3 0 1 0 0-6 3 3 0 0 0 0 6ZM12.735 14c.618 0 1.093-.561.872-1.139a6.002 6.002 0 0 0-11.215 0c-.22.578.254 1.139.872 1.139h9.47Z\"/></svg><span><strong>Noah</strong><em>@noah</em><small>no public selfies. sign in and follow to see their private ones.</small></span></a>",
+      "css": ".ds-usercard{display:flex;align-items:center;gap:16px;padding:16px;background:rgba(0,0,0,.05);color:inherit;text-decoration:none;font-family:Mulish,-apple-system,Roboto,sans-serif;transition:background .15s}.ds-usercard:hover{background:rgba(0,0,0,.1)}.ds-usercard svg{flex-shrink:0;opacity:.6}.ds-usercard span{display:flex;flex-direction:column}.ds-usercard strong{font-size:24px;font-weight:600}.ds-usercard em{font-style:normal}.ds-usercard small{font-size:14px;color:#555E68}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Two Windows",
+    "overview": "Every geonaut entry is two photos: you, and what you see. The site is the quiet frame around that pair. The photos supply all the colour: each selfie card is washed in a gradient from its \"me\" colour to its landscape colour and glows in the \"me\" colour. Everything the product says around it stays neutral, lowercase and short. The interface recedes so a twelve-year log of faces and places can lead.\n\nDensity is deliberately low. A feed is one selfie per screen, separated by a very large gap, read top to bottom like turning pages. Chrome is a thin fixed bar with a hamburger, the planet logo and an avatar, plus a faint footer. Pages without photos (the first-run note, empty states, sign-in) use the same neutral ground and a single column, and put one clear next step after a short message.\n\nThe site is built on MUI Joy and Tailwind with Mulish as its only typeface, in a light theme (#FAFAFA) and a dark theme (#323232) that follow the system.",
+    "keyCharacteristics": [
+      "Two photos per entry, side by side from md up and stacked with the selfie inset on phones.",
+      "The photos' own colours tint the card (gradient plus glow); product UI stays neutral.",
+      "Square content corners; only avatars and the logo are round.",
+      "One typeface (Mulish), all-lowercase product copy, short sentences.",
+      "One accent (brand purple) for the main action; green only for follow."
+    ],
+    "rules": [
+      {
+        "name": "The Borrowed Colour Rule",
+        "body": "Colour comes from the photos. A selfie's gradient (`--selfie-me` → `--selfie-lc`) and glow are its colour; product UI never adds decorative colour on top of a photo.",
+        "section": "colors"
+      },
+      {
+        "name": "The One Accent Rule",
+        "body": "Brand purple appears on at most one control per view. Follow green is reserved for following. Joy blue is legacy, not a choice.",
+        "section": "colors"
+      },
+      {
+        "name": "The Lowercase Rule",
+        "body": "Product copy is all lowercase, including titles, buttons, errors and dates. Capitals appear only in user data (names, titles, captions). The legacy \"(Not found!)\" style is gone; don't bring it back.",
+        "section": "typography"
+      },
+      {
+        "name": "The Aside Rule",
+        "body": "Parenthesised lowercase asides are part of the voice, as in \"(1 result)\" and \"(saved in the background)\". Keep them for counts and quiet notes, never for headings.",
+        "section": "typography"
+      },
+      {
+        "name": "The Lit-From-Within Rule",
+        "body": "Only selfies glow, and only in their own colour. UI surfaces stay flat.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do let each selfie's own colours carry the page: gradient `--selfie-me` → `--selfie-lc`, glow `0 1px 60px 20px`.",
+      "Do keep content corners square (0px); round only avatars and the logo.",
+      "Do write every product string in lowercase, short and calm, in nico's voice where he speaks.",
+      "Do give each empty or blocked state one next step at most (sign in, follow, upload, discover), and none where none helps.",
+      "Do check both themes (#FAFAFA and #323232) and 375px width for every new surface.",
+      "Do use Heroicons for site icons, as the existing components do."
+    ],
+    "donts": [
+      "Don't use badge or pill UI for status, counts or tags; use plain text.",
+      "Don't put a heading above an empty section; the page's own title stays and the message speaks for itself.",
+      "Don't add a second accent: brand purple is the accent, follow green is only for following, and Joy blue is drift to remove.",
+      "Don't confirm that a private selfie exists: a hidden selfie uses exactly the same state as a missing one.",
+      "Don't add rounded cards or containers around content, or nest cards.",
+      "Don't add shadows to UI surfaces; only selfies glow."
+    ]
+  }
+}
