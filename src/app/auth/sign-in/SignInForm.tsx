@@ -11,7 +11,12 @@ import { SignInFormFields } from "./SignInFormFields";
 
 const INITIAL_STATE: Partial<ILoginFormFields> = {};
 
-export const SignInForm = (): JSX.Element => {
+interface SignInFormProps {
+  /** Where to go after signing in, instead of the dashboard. */
+  next?: string;
+}
+
+export const SignInForm = ({ next }: SignInFormProps): JSX.Element => {
   const { setJwt } = useJwtTokenContext();
 
   const handleFormSubmit = (_prevState: Partial<ILoginFormFields>, data: FormData): Promise<any> => {
@@ -29,6 +34,7 @@ export const SignInForm = (): JSX.Element => {
   return (
     <>
       <form action={formAction}>
+        {next && <input type="hidden" name="next" value={next} />}
         <SignInFormFields errors={errors} />
       </form>
     </>

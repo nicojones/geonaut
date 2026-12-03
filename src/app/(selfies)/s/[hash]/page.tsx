@@ -3,8 +3,10 @@ import { Metadata } from "next";
 import { SingleSelfie } from "@/components/selfies/one";
 import { SingleSelfieContextWrapper } from "@/context/SingleSelfieContextWrapper";
 import { dbGetSelfieByHash } from "@/db/db-get-selfie-by-hash.query";
-import { selfieMetadata, selfieNotFound } from "@/functions";
+import { selfieMetadata } from "@/functions";
 import { ISelfie, ISelfieData, IUrlParams } from "@/types";
+
+import { SelfieNotHere } from "./SelfieNotHere";
 
 export async function generateMetadata (
   { params }: IUrlParams<"hash">,
@@ -23,16 +25,15 @@ const getSelfie = async (hash: string): Promise<ISelfieData<ISelfie | null>> => 
 };
 
 export default async function SingleSelfiePage ({ params }: IUrlParams<"hash">): Promise<JSX.Element> {
-  let selfie = (await getSelfie(params.hash)).selfie;
-  const selfieExists = !!selfie;
+  const selfie = (await getSelfie(params.hash)).selfie;
 
-  if (!selfie || !selfieExists) {
-    selfie = selfieNotFound({ hash: params.hash });
+  if (!selfie) {
+    return <SelfieNotHere hash={params.hash} />;
   }
 
   return (
     <SingleSelfieContextWrapper initialData={selfie}>
-      <SingleSelfie exists={selfieExists} />
+      <SingleSelfie exists />
     </SingleSelfieContextWrapper>
   );
 }

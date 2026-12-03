@@ -4,10 +4,13 @@ import { Skeleton, Tab, TabList, TabPanel, Tabs } from "@mui/joy";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 
 import { SelfieCard, SelfieCardSkeleton, SelfiesAsyncLoader } from "@/components";
+import { EmptyState } from "@/components/generic";
+import { useJwtTokenContext } from "@/context";
 import { selfieNumResults } from "@/functions";
 import { getSearchResults } from "@/functions/server/get-search-results.function";
 import { ISearchResultData, ISearchResultType, ISelfieFetcher, ISelfiesData } from "@/types";
 
+import { searchEmptyState } from "./search-empty-state.function";
 import { SEARCH_TABS, SEARCH_TABS_MAP } from "./search-results-tab.definition";
 
 interface SearchResultsProps {
@@ -16,6 +19,7 @@ interface SearchResultsProps {
 }
 
 export const SearchResults = ({ searchQuery, searchType }: SearchResultsProps): JSX.Element => {
+  const { isAuthed } = useJwtTokenContext();
   const initialFetchRef = useRef<boolean>(true);
   const [results, setResults] = useState<ISearchResultData>({});
   const [selectedTab, setSelectedTab] = useState<number>(
@@ -107,9 +111,7 @@ export const SearchResults = ({ searchQuery, searchType }: SearchResultsProps): 
                     ? (
                       results[_type]?.selfies.length === 0
                         ? (
-                          <div className="grid place-items-center place-content-center h-[80vh]">
-                            <span className="inline-block">(no {_type} results for <kbd>{searchQuery}</kbd>)</span>
-                          </div>
+                          <EmptyState variant="plain" {...searchEmptyState(_type, searchQuery, isAuthed)} />
                         )
                         : (
                           <SelfiesAsyncLoader

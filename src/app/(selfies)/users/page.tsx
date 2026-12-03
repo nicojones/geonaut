@@ -3,8 +3,10 @@
 import { Metadata } from "next";
 
 import { SelfiePage } from "@/components";
+import { EmptyState } from "@/components/generic";
 import { dbGetUsersWithLastSelfie } from "@/db/db-get-users-with-last-selfie.query";
-import { selfieResults } from "@/functions";
+import { selfieResults, signInHref } from "@/functions";
+import { getViewerId } from "@/functions/server/get-viewer-id.function";
 import { ISelfiesData } from "@/types";
 
 export const metadata: Metadata = {
@@ -19,6 +21,7 @@ async function getLastSelfieOfUsers (start: number): Promise<ISelfiesData> {
 }
 
 export default async function UsersPage (): Promise<JSX.Element> {
+  const isGuest = !(await getViewerId());
   const selfiesData = await getLastSelfieOfUsers(0);
 
   return (
@@ -26,7 +29,13 @@ export default async function UsersPage (): Promise<JSX.Element> {
       initialSelfies={selfiesData.selfies}
       header={selfiesData.title}
       fetcher={selfiesData.more ? getLastSelfieOfUsers : undefined}
-      empty="no public selfies yet"
+      empty={
+        <EmptyState
+          title="nobody's public yet"
+          body="each person's latest public selfie shows up here."
+          action={isGuest ? { label: "sign in or create an account", href: signInHref("/users") } : undefined}
+        />
+      }
     />
   );
 }

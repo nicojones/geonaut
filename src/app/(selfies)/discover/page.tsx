@@ -1,6 +1,7 @@
 import { Metadata } from "next";
 
 import { SelfiePage } from "@/components";
+import { EmptyState } from "@/components/generic";
 import { dbGetFollowedSelfies } from "@/db/db-get-followed-selfies.query";
 import { selfieResults } from "@/functions";
 import { ISelfiesData } from "@/types";
@@ -24,7 +25,13 @@ export default async function DiscoverPage (): Promise<JSX.Element> {
       initialSelfies={selfiesData.selfies}
       header={selfiesData.title}
       fetcher={selfiesData.more ? getDiscoverSelfies : undefined}
-      empty="no selfies from people you follow"
+      empty={
+        <EmptyState
+          title="nothing from people you follow yet"
+          body="when they post, it shows up here."
+          action={{ label: "browse users", href: "/users", kind: "link" }}
+        />
+      }
     />
   );
 }

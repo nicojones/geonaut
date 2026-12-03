@@ -3,7 +3,7 @@
 import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 
-import { gFetch, raiseOnError } from "@/functions";
+import { gFetch, raiseOnError, safeNextPath } from "@/functions";
 import { ILoggedIn, ILoggedInError, ILoggedInErrorReceived, ILoginBody, ILoginFormFields, IResponseData, IStorageKey } from "@/types";
 
 export const signInSubmit = async (_prevState: Partial<ILoginFormFields>, data: FormData): Promise<any> => {
@@ -27,7 +27,7 @@ export const signInSubmit = async (_prevState: Partial<ILoginFormFields>, data: 
     });
 
   if ("redirect" in result) {
-    redirect(result.redirect);
+    redirect(safeNextPath(data.get("next")) ?? result.redirect);
   } else {
     return result;
   }

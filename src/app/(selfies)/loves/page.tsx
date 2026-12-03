@@ -1,6 +1,7 @@
 import { Metadata } from "next";
 
 import { SelfiePage } from "@/components";
+import { EmptyState } from "@/components/generic";
 import { dbGetLovedSelfies } from "@/db/db-get-loved-selfies.query";
 import { selfieResults } from "@/functions";
 import { ISelfiesData } from "@/types";
@@ -24,7 +25,12 @@ export default async function LovesPage (): Promise<JSX.Element> {
       initialSelfies={selfiesData.selfies}
       header={selfiesData.title}
       fetcher={selfiesData.more ? getLovedSelfies : undefined}
-      empty="no loved selfies to show"
+      empty={
+        <EmptyState
+          title="nothing loved yet"
+          body="tap the heart on a selfie to keep it here."
+        />
+      }
     />
   );
 }
