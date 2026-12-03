@@ -1,4 +1,4 @@
-import { PlusIcon } from "@heroicons/react/16/solid";
+import { ArrowRightIcon, PlusIcon } from "@heroicons/react/16/solid";
 import { Card, IconButton, Typography } from "@mui/joy";
 import { Metadata } from "next";
 import Image from "next/image";
@@ -55,13 +55,17 @@ export default async function DashboardPage (): Promise<JSX.Element> {
 
       {
         !!dashboardData.pendingTags &&
-        <Link href="/dashboard/tags">
-          <Card variant="soft" color="primary" sx={{ textAlign: "center" }}>
-            <Typography level="title-lg">
-              {dashboardData.pendingTags === 1 ? "someone says you were in a post" : `${dashboardData.pendingTags} posts say you were there`}
-              {" "}— review
-            </Typography>
-          </Card>
+        <Link
+          href="/dashboard/tags"
+          className={
+            "fric justify-between w-full py-4 px-1 text-lg font-bold border-y border-[rgb(var(--foreground-rgb)/0.15)] " +
+            "hover:border-[rgb(var(--foreground-rgb)/0.4)] transition-colors"
+          }
+        >
+          <span>
+            {dashboardData.pendingTags === 1 ? "someone says you were in a post" : `${dashboardData.pendingTags} posts say you were there`}
+          </span>
+          <ArrowRightIcon className="size-5 shrink-0" />
         </Link>
       }
 
