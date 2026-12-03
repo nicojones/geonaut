@@ -5,7 +5,6 @@ import { Metadata } from "next";
 import { SelfiePage } from "@/components";
 import { dbGetSelfies } from "@/db/db-get-selfies.query";
 import { selfieResults } from "@/functions";
-import { getUserFromCookie } from "@/functions/server/get-user-from-cookie.function";
 import { ISelfiesData } from "@/types";
 
 export const metadata: Metadata = {
@@ -15,8 +14,7 @@ export const metadata: Metadata = {
 
 async function getHomeSelfies (start: number): Promise<ISelfiesData> {
   "use server";
-  const user = await getUserFromCookie();
-  const result = await dbGetSelfies({ selfId: user?.id, skip: start, limit: 10 });
+  const result = await dbGetSelfies({ skip: start, limit: 10 });
   return selfieResults(result, 10);
 }
 
@@ -27,6 +25,7 @@ export default async function HomePage (): Promise<JSX.Element> {
       initialSelfies={selfiesData.selfies}
       header="geonaut"
       fetcher={selfiesData.more ? getHomeSelfies : undefined}
+      empty="no public selfies yet"
     />
   );
 }

@@ -122,7 +122,7 @@ export const SearchResults = ({ searchQuery, searchType }: SearchResultsProps): 
                           >
                             {
                               results[_type]?.selfies.map(s =>
-                                s && <SelfieCard key={s.active_hash} selfie={s} />,
+                                s && <SelfieCard key={s.active_hash || `user-${s.username}`} selfie={s} />,
                               )
                             }
                           </SelfiesAsyncLoader>

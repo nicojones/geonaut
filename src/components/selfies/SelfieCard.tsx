@@ -2,12 +2,15 @@ import classNames from "classnames";
 import Image from "next/image";
 
 import { NO_IMAGE } from "@/config";
-import { selfieBoxShadowStyle, selfieGradientVars, selfieLcImage, selfieMyImage } from "@/functions";
+import {
+  isUserCardWithoutSelfie, selfieBoxShadowStyle, selfieGradientVars, selfieLcImage, selfieMyImage,
+} from "@/functions";
 import { IClassName, ISelfie } from "@/types";
 
 import { EditSelfieButton } from "./edit";
 import { LoveSelfie } from "./love/LoveSelfie";
 import { SelfieHeader } from "./SelfieHeader";
+import { SelfieUserCard } from "./SelfieUserCard";
 
 interface SelfieCardProps extends IClassName {
   selfie: ISelfie;
@@ -24,6 +27,10 @@ interface SelfieCardProps extends IClassName {
 }
 
 export const SelfieCard = ({ className = "", disabled = false, priority = false, selfie }: SelfieCardProps): JSX.Element => {
+  if (isUserCardWithoutSelfie(selfie)) {
+    return <SelfieUserCard selfie={selfie} className={className} />;
+  }
+
   return (
     <div
       className={classNames(

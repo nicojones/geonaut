@@ -1,14 +1,15 @@
 "use server";
+import { getViewerId } from "@/functions/server/get-viewer-id.function";
 import { IGetSelfiesOptions, ISelfie } from "@/types";
 
 import { getDbConnection } from "./db.config";
-import { attachCoauthors, authoredBySql } from "./selfie-authors.sql";
+import { attachCoauthors, authoredBySql, canSeeSql } from "./selfie-authors.sql";
 
 /**
- * Retrieves all the selfie (up to limit) for user userId (or everyone if userId = 0).
+ * Retrieves the selfies (up to limit) of author userId, or the global "latest" feed if userId = 0.
  *
- * Set the selfId parameter to include "love" and "edit" buttons.
- * @param int selfId The ID of the user, or 0 if is not authenticated
+ * The viewer comes from the cookie (`getViewerId`). A profile shows the selfies the viewer may see; the global feed
+ * only public selfies, signed in or not.
  * @param int userId The ID of an author (creator or approved co-author), or 0 to retrieve from all users
  * @param int start = 0 The index of the first selfie. LIMIT start, limit
  * @param int limit = 10 The max number of selfies. LIMIT start, limit
@@ -16,10 +17,11 @@ import { attachCoauthors, authoredBySql } from "./selfie-authors.sql";
  * @return array The result
  */
 export const dbGetSelfies = async (
-  { selfId = 0, userId = 0, skip = 0, limit = 10 }: IGetSelfiesOptions,
+  { userId = 0, skip = 0, limit = 10 }: IGetSelfiesOptions,
 ): Promise<ISelfie[]> => {
   "use server";
 
+  const selfId = await getViewerId();
   const [connection, release] = await getDbConnection();
   if (userId) {
     const [results, _fields] = await connection.query(
@@ -37,6 +39,7 @@ export const dbGetSelfies = async (
       -- LEFT JOIN follow f ON s.user_id = f.followed
       LEFT JOIN love_count lc ON lc.selfie_id = s.id
       WHERE ${authoredBySql("s", "userId")}
+        AND ${canSeeSql("s", "selfId")}
       GROUP BY s.id, s.user_id, s.active_hash, s.hash, s.title, s.short_desc, s.selfie_date,
                 s.selfie_place, s.lat, s.lng, s.selfietype_id, s.added_on, s.edited_on,
                 s.lc_color, s.lc_brightness, s.me_color, s.me_brightness, s.username, s.name, s.possessive,
@@ -70,6 +73,7 @@ export const dbGetSelfies = async (
         LEFT JOIN love l ON (s.id = l.selfie_id AND :selfId = l.user_id)
         -- LEFT JOIN follow f ON s.user_id = f.followed
         LEFT JOIN love_count lc ON lc.selfie_id = s.id
+        WHERE s.is_public = 1
         GROUP BY s.id, s.user_id, s.active_hash, s.hash, s.title, s.short_desc, s.selfie_date,
                   s.selfie_place, s.lat, s.lng, s.selfietype_id, s.added_on, s.edited_on,
                   s.lc_color, s.lc_brightness, s.me_color, s.me_brightness,

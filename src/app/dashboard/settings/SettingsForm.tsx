@@ -10,7 +10,7 @@ import { SelectableCard } from "@/components/generic";
 import { useJwtTokenContext } from "@/context";
 import { createZodErrorObject, raiseOnError } from "@/functions";
 import { ISettings, PDefault, ZodErrorMapping } from "@/types";
-import { SettingsValidator } from "@/validators";
+import { apiBoolean, SettingsValidator } from "@/validators";
 
 import { SettingsFormProfilePic } from "./SettingsFormProfilePic";
 import { SettingsFormSave } from "./SettingsFormSave";
@@ -25,6 +25,7 @@ export const SettingsForm = ({ settings: initialSettings }: SettingsFormProps): 
   const [settings, setSettings] = useState<ISettings>({
     ...initialSettings,
     weekly_digest_email: initialSettings.weekly_digest_email ?? false,
+    posts_public: apiBoolean(initialSettings.posts_public),
   });
   const [errors, setErrors] = useState<ZodErrorMapping<ISettings>>({});
   const [loading, setLoading] = useState<boolean>(false);
@@ -112,6 +113,20 @@ export const SettingsForm = ({ settings: initialSettings }: SettingsFormProps): 
         <Switch
           checked={settings.weekly_digest_email}
           onChange={e => setSettings(s => ({ ...s, weekly_digest_email: e.target.checked }))}
+        />
+      </FormControl>
+
+      <FormControl sx={{ flexDirection: "row", alignItems: "center", justifyContent: "space-between" }}>
+        <div>
+          <FormLabel>my selfies are public</FormLabel>
+          <FormHelperText>
+            new selfies start like this. change one selfie on its edit page. private selfies are only seen by you,
+            your co-authors and your followers.
+          </FormHelperText>
+        </div>
+        <Switch
+          checked={settings.posts_public}
+          onChange={e => setSettings(s => ({ ...s, posts_public: e.target.checked }))}
         />
       </FormControl>
 

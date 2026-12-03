@@ -1,5 +1,7 @@
 import { z } from "zod";
 
+import { ApiBooleanValidator } from "./api-boolean.validator";
+
 export const EditSelfieValidator = z.object({
   title: z.string().min(5, "Title must be at least 5 characters long"),
   subtitle: z.string().min(10, "Subtitle must be between 5 and 100 characters long").max(100, "Subtitle must be between 5 and 100 characters long"),
@@ -20,4 +22,8 @@ export const EditSelfieValidator = z.object({
    * Usernames of the co-authors (pending + approved). Sent to PHP as a comma-separated string.
    */
   coauthors: z.array(z.string()).optional(),
+  /**
+   * Seen by everyone (true) or only by the authors and their followers (false). Only the creator's value is applied.
+   */
+  is_public: ApiBooleanValidator.optional(),
 });
