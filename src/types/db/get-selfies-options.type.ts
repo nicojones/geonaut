@@ -1,10 +1,6 @@
 
 export interface IGetSelfiesOptions {
-  /**
-   * The ID of the current user (if is authenticated)
-   * @default 0
-   */
-  selfId?: number;
+  // No viewer id here: the db functions read it from the cookie (`getViewerId`), never from the caller.
   /**
    * @default 0
    */

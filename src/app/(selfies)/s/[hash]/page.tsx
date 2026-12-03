@@ -4,7 +4,6 @@ import { SingleSelfie } from "@/components/selfies/one";
 import { SingleSelfieContextWrapper } from "@/context/SingleSelfieContextWrapper";
 import { dbGetSelfieByHash } from "@/db/db-get-selfie-by-hash.query";
 import { selfieMetadata, selfieNotFound } from "@/functions";
-import { getUserFromCookie } from "@/functions/server/get-user-from-cookie.function";
 import { ISelfie, ISelfieData, IUrlParams } from "@/types";
 
 export async function generateMetadata (
@@ -19,8 +18,7 @@ export async function generateMetadata (
 }
 
 const getSelfie = async (hash: string): Promise<ISelfieData<ISelfie | null>> => {
-  const user = await getUserFromCookie();
-  return await dbGetSelfieByHash(hash, user?.id, true)
+  return await dbGetSelfieByHash(hash, true)
     .then(s => ({ title: s?.title ?? "not found", selfie: s }));
 };
 

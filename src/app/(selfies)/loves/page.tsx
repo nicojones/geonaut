@@ -3,7 +3,6 @@ import { Metadata } from "next";
 import { SelfiePage } from "@/components";
 import { dbGetLovedSelfies } from "@/db/db-get-loved-selfies.query";
 import { selfieResults } from "@/functions";
-import { getUserFromCookie } from "@/functions/server/get-user-from-cookie.function";
 import { ISelfiesData } from "@/types";
 
 export const metadata: Metadata = {
@@ -13,8 +12,7 @@ export const metadata: Metadata = {
 
 async function getLovedSelfies (start: number): Promise<ISelfiesData> {
   "use server";
-  const user = await getUserFromCookie();
-  const result = await dbGetLovedSelfies({ selfId: user?.id, skip: start, limit: 10 });
+  const result = await dbGetLovedSelfies({ skip: start, limit: 10 });
   return selfieResults(result, 10, "loved");
 }
 

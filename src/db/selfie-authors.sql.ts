@@ -30,6 +30,22 @@ export const followsAnAuthorSql = (alias: string, param: string): string => `
 `;
 
 /**
+ * SQL condition: viewer `:param` (0 = guest) may see selfie `alias`.
+ *
+ * - public selfies (`is_public = 1`): everyone, guests included;
+ * - private ones: the creator, approved co-authors, and anyone following the creator or an approved co-author.
+ *
+ * `alias` needs `id`, `user_id` and `is_public` (the `selfies` table or the `selfies_with_user` view). Fill `:param`
+ * from `getViewerId()`, never from a client argument. Same rule as the PHP `SelfieAuthorModel::canSeeSql`.
+ */
+export const canSeeSql = (alias: string, param: string): string => `
+  (${alias}.is_public = 1 OR (:${param} > 0 AND (
+    ${authoredBySql(alias, param)}
+    OR ${followsAnAuthorSql(alias, param)}
+  )))
+`;
+
+/**
  * Adds `coauthors` (approved only) to each selfie with one extra query, so the selfie rows never fan out.
  */
 export const attachCoauthors = async <T extends Pick<ISelfie, "id" | "coauthors">>(
