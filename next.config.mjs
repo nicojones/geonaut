@@ -17,6 +17,10 @@ const nextConfig = {
       },
     ],
   },
+  async redirects () {
+    // "discover" is now the home page
+    return [{ source: "/discover", destination: "/", permanent: true }];
+  },
   async rewrites () {
     return [
       {

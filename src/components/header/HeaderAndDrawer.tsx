@@ -59,21 +59,21 @@ export const HeaderAndDrawer = (): JSX.Element => {
               <Link href="/" className="w-full">
                 <ListItemButton className="fric space-x-2">
                   <ListItemDecorator><HomeIcon className="size-6" /></ListItemDecorator>
-                  <span>All selfies</span>
+                  <span>Home</span>
+                </ListItemButton>
+              </Link>
+            </ListItem>
+            <ListItem>
+              <Link href="/explore" className="w-full">
+                <ListItemButton className="fric space-x-2">
+                  <ListItemDecorator><GlobeAltIcon className="size-6" /></ListItemDecorator>
+                  <span>Explore</span>
                 </ListItemButton>
               </Link>
             </ListItem>
             {
               isAuthed &&
               <>
-                <ListItem>
-                  <Link href="/discover" className="w-full">
-                    <ListItemButton className="fric space-x-2">
-                      <ListItemDecorator><GlobeAltIcon className="size-6" /></ListItemDecorator>
-                      <span>Discover</span>
-                    </ListItemButton>
-                  </Link>
-                </ListItem>
                 <ListItem>
                   <Link href="/loves" className="w-full">
                     <ListItemButton className="fric space-x-2">

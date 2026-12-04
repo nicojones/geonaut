@@ -1,7 +1,6 @@
 export const PROTECTED_ROUTES = [
   "/new",
   "/edit/(?:[^/]+)",
-  "/discover",
   "/loves",
   "/dashboard/?(?:[^/]*)",
   "/auth/logout",

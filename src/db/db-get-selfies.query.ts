@@ -73,7 +73,7 @@ export const dbGetSelfies = async (
         LEFT JOIN love l ON (s.id = l.selfie_id AND :selfId = l.user_id)
         -- LEFT JOIN follow f ON s.user_id = f.followed
         LEFT JOIN love_count lc ON lc.selfie_id = s.id
-        WHERE s.is_public = 1
+        WHERE ${canSeeSql("s", "selfId")}
         GROUP BY s.id, s.user_id, s.active_hash, s.hash, s.title, s.short_desc, s.selfie_date,
                   s.selfie_place, s.lat, s.lng, s.selfietype_id, s.added_on, s.edited_on,
                   s.lc_color, s.lc_brightness, s.me_color, s.me_brightness,
