@@ -151,7 +151,7 @@ The palette is near-neutral by design: two grounds, two inks, and one brand acce
 
 ## Layout
 
-- **Chrome:** a fixed top bar, 64px tall (`--header-height: 4rem`). It holds the hamburger and the planet logo (50px) on the left and the avatar menu on the right. A faint footer (privacy · terms · made with ❤️ nico kupfer) is fixed bottom-right at 30% opacity. Inside the iOS app's web sheets (`data-in-app`), the bar and footer disappear and the header height drops to 0.
+- **Chrome:** a fixed top bar, 64px tall (`--header-height: 4rem`). It holds the hamburger and the planet logo (50px; terracotta #B4532A land on two blues, the old greens are retired) on the left and the avatar menu on the right. A faint footer (privacy · terms · made with ❤️ nico kupfer) is fixed bottom-right at 30% opacity. Inside the iOS app's web sheets (`data-in-app`), the bar and footer disappear and the header height drops to 0.
 - **Feed column:** centred, 11/12 of the width on phones, 10/12 from `sm`, 8/12 from `md`. Cards are separated by a 12rem gap (`space-y-selfie`), so each selfie gets its own screen. A page title sits sticky with 25vh margins above the first card.
 - **Empty pages:** when a list is empty, the title shrinks to a small header (40px margins) below the bar, so the message sits in the first screen. The "that's all folks" image is hidden.
 - **Reading pages:** the first-run note and similar prose pages use one left-aligned column, 34rem at most, with 40px of top padding below the bar.
