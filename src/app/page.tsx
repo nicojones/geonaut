@@ -4,6 +4,8 @@ import { cookies } from "next/headers";
 import { SelfiePage } from "@/components";
 import { EmptyState, ListEnd } from "@/components/generic";
 import { FirstRun } from "@/components/welcome";
+import { dbFollowsAnyone } from "@/db/db-follows-anyone.query";
+import { dbGetFollowedSelfies } from "@/db/db-get-followed-selfies.query";
 import { dbGetSelfies } from "@/db/db-get-selfies.query";
 import { dbGetUserInfo } from "@/db/db-get-user-info.query";
 import { selfieResults, signInHref } from "@/functions";
@@ -15,11 +17,18 @@ import { ISelfiesData, IStorageKey } from "@/types";
 const NICO_USER_ID = 1;
 
 export const metadata: Metadata = {
-  title: "latest - geonaut",
-  description: "the latest and greatest posts on the platform",
+  title: "home - geonaut",
+  description: "latest posts by the people you follow",
 };
 
-async function getHomeSelfies (start: number): Promise<ISelfiesData> {
+async function getFollowedHomeSelfies (start: number): Promise<ISelfiesData> {
+  "use server";
+  const result = await dbGetFollowedSelfies({ skip: start, limit: 10 });
+  return selfieResults(result, 10);
+}
+
+/** Guests, and people who follow nobody yet, see everything they can instead, so home is never empty. */
+async function getExploreSelfies (start: number): Promise<ISelfiesData> {
   "use server";
   const result = await dbGetSelfies({ skip: start, limit: 10 });
   return selfieResults(result, 10);
@@ -38,12 +47,30 @@ export default async function HomePage (): Promise<JSX.Element> {
   }
 
   const isGuest = !(await getViewerId());
-  const selfiesData = await getHomeSelfies(0);
+  if (!isGuest && await dbFollowsAnyone()) {
+    const followed = await getFollowedHomeSelfies(0);
+    return (
+      <SelfiePage
+        initialSelfies={followed.selfies}
+        header="home"
+        fetcher={followed.more ? getFollowedHomeSelfies : undefined}
+        empty={
+          <EmptyState
+            title="nothing from people you follow yet"
+            body="when they post, it shows up here."
+            action={{ label: "explore everything", href: "/explore", kind: "link" }}
+          />
+        }
+      />
+    );
+  }
+
+  const selfiesData = await getExploreSelfies(0);
   return (
     <SelfiePage
       initialSelfies={selfiesData.selfies}
-      header="geonaut"
-      fetcher={selfiesData.more ? getHomeSelfies : undefined}
+      header="home"
+      fetcher={selfiesData.more ? getExploreSelfies : undefined}
       empty={
         isGuest
           ? (
@@ -55,9 +82,9 @@ export default async function HomePage (): Promise<JSX.Element> {
           )
           : (
             <EmptyState
-              title="nothing public yet"
-              body="selfies from people you follow are in discover."
-              action={{ label: "see discover", href: "/discover", kind: "link" }}
+              title="nothing here yet"
+              body="follow people and their posts show up on your home page."
+              action={{ label: "browse users", href: "/users", kind: "link" }}
             />
           )
       }

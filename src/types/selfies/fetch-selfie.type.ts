@@ -1,6 +1,6 @@
 import { IBool, ISelfiesData } from "@/types";
 
-export type ISelfieSection = "home" | "discover" | "loves" | "users" | "user" | "one" | "search";
+export type ISelfieSection = "home" | "explore" | "loves" | "users" | "user" | "one" | "search";
 
 export type ISelfieFetcher = (skip: number) => Promise<ISelfiesData>;
 
