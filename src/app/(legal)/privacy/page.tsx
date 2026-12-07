@@ -9,7 +9,7 @@ export const metadata: Metadata = {
 
 export default async function PrivacyPage (): Promise<JSX.Element> {
   return (
-    <LegalPage title="privacy" updated="2 december 2026">
+    <LegalPage title="privacy" updated="8 december 2026">
       <LegalText>
         geonaut is a small travel blog where people post selfies from the places they visit.
         this page says what we keep about you and why. the short version: only what the site needs to work,
@@ -25,6 +25,7 @@ export default async function PrivacyPage (): Promise<JSX.Element> {
             "where each post was taken, and its title and caption",
             "your comments, loves and who you follow",
             "your settings, like the weekly email digest",
+            "in the iOS app, if you allow notifications: an apple push notification token, which identifies your device",
           ]}
         />
       </LegalSection>
@@ -33,6 +34,10 @@ export default async function PrivacyPage (): Promise<JSX.Element> {
         <LegalText>
           to run your account and show your posts. your email is used to sign you in, reset your password and,
           if you turn it on, send you a weekly digest. nobody else can see your email.
+        </LegalText>
+        <LegalText>
+          the push notification token is kept with your account and used only to send notifications to your phone
+          about loves, comments, tags and new posts. it&apos;s deleted when you sign out of the app.
         </LegalText>
       </LegalSection>
 
@@ -49,6 +54,7 @@ export default async function PrivacyPage (): Promise<JSX.Element> {
           items={[
             "brevo sends our emails, so it gets your email address and the email we send you",
             "mapbox draws the maps and finds places when you search for a location",
+            "apple delivers the iOS app's notifications, so it gets the notifications we send you",
           ]}
         />
         <LegalText>
@@ -61,7 +67,7 @@ export default async function PrivacyPage (): Promise<JSX.Element> {
         <LegalText>
           you can delete your account at any time in <LegalLink href="/dashboard/settings">settings</LegalLink>,
           or in the geonaut iOS app under settings. this removes your account, your posts and their photos,
-          your comments and loves, and who you follow. it can&apos;t be undone.
+          your comments and loves, who you follow, and any push notification tokens. it can&apos;t be undone.
         </LegalText>
       </LegalSection>
 
