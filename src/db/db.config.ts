@@ -25,15 +25,22 @@ globalForDb.dbPool = globalForDb.dbPool || mysql.createPool({
 const dbPool = globalForDb.dbPool;
 
 /**
- * Runs one query and returns its rows. The pool takes a connection and gives it back exactly once, also when the
- * query fails.
+ * Runs one query and returns its rows. The connection goes back to the pool exactly once, also when the query fails.
  *
  * Don't hand out connections from here: one released twice stays in the pool after MySQL closes it, and every later
  * query that picks it up fails.
+ *
+ * Not `dbPool.query()`: in mysql2 3.10 a parameter it can't format throws outside the promise, and the caller waits
+ * forever.
  */
 export const dbQuery = async (sql: string, params: Record<string, unknown> | unknown[]): Promise<unknown[]> => {
-  const [rows] = await dbPool.query(sql, params);
-  return rows as unknown[];
+  const connection = await dbPool.getConnection();
+  try {
+    const [rows] = await connection.query(sql, params);
+    return rows as unknown[];
+  } finally {
+    connection.release();
+  }
 };
 
 export const namedPlaceholders: ((q: string, p: Record<string, any>) => { sql: string; values: any[]; }) = named();
