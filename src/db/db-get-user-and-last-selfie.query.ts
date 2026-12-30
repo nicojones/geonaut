@@ -4,7 +4,7 @@ import { userCardWithoutSelfie } from "@/functions/selfies/user-card-without-sel
 import { getViewerId } from "@/functions/server/get-viewer-id.function";
 import { ISelfie } from "@/types";
 
-import { getDbConnection } from "./db.config";
+import { dbQuery } from "./db.config";
 import { canSeeSql } from "./selfie-authors.sql";
 
 /**
@@ -16,9 +16,8 @@ export const dbGetUserAndLastSelfie = async (username: string): Promise<ISelfie 
   "use server";
 
   const selfId = await getViewerId();
-  const [connection, release] = await getDbConnection();
 
-  const [results] = await connection.query(
+  const results = await dbQuery(
     `
       SELECT
         s.*,
@@ -40,15 +39,13 @@ export const dbGetUserAndLastSelfie = async (username: string): Promise<ISelfie 
   );
 
   if ((results as any[]).length) {
-    release();
     return (results as ISelfie[])[0];
   }
 
-  const [users] = await connection.query(
+  const users = await dbQuery(
     "SELECT u.id, u.username, u.name FROM users u WHERE LOWER(u.username) = LOWER(:username) LIMIT 1",
     { username },
   );
-  release();
 
   const user = (users as Array<{ id: number; username: string; name: string; }>)[0];
   return user ? userCardWithoutSelfie(user) : null;

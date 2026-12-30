@@ -8,6 +8,10 @@ import { dbGetUserInfo } from "@/db/db-get-user-info.query";
 import { selfieResults, toQuery, userMetadata } from "@/functions";
 import { ISelfiesData, IUrlParams, IUserData } from "@/types";
 
+async function getUserIdOrRedirect (username: string): Promise<number> {
+  return await dbGetUserIdFromUsername(username) ?? redirect("/user-not-found" + toQuery({ username }));
+}
+
 async function getUserInfo (userId: number): Promise<IUserData> {
   return await dbGetUserInfo(userId);
 }
@@ -15,7 +19,7 @@ async function getUserInfo (userId: number): Promise<IUserData> {
 export async function generateMetadata (
   { params }: IUrlParams<"username">,
 ): Promise<Metadata> {
-  const userId = await dbGetUserIdFromUsername(params.username);
+  const userId = await getUserIdOrRedirect(params.username);
   const userInfo = await getUserInfo(userId);
   return userMetadata(userInfo);
 }
@@ -27,8 +31,7 @@ async function getUserSelfies (userId: number, skip: number): Promise<ISelfiesDa
 }
 
 export default async function UserPage ({ params }: IUrlParams<"username">): Promise<JSX.Element> {
-  const userId = await dbGetUserIdFromUsername(params.username)
-    .catch(() => redirect("/user-not-found" + toQuery({ username: params.username })));
+  const userId = await getUserIdOrRedirect(params.username);
   const getUserSelfiesWithUserId = getUserSelfies.bind(null, userId);
   const userSelfies = await getUserSelfiesWithUserId(0);
   const userData = await getUserInfo(userId);

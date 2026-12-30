@@ -1,20 +1,14 @@
 "use server";
-import { getDbConnection } from "./db.config";
+import { dbQuery } from "./db.config";
 
-export const dbGetUserIdFromUsername = async (username: string): Promise<number> => {
+/** The user's id, or null when nobody has this username. A database error throws, so it never looks like "no user". */
+export const dbGetUserIdFromUsername = async (username: string): Promise<number | null> => {
   "use server";
 
-  const [connection, release] = await getDbConnection();
-  const [userInfo, _] = await connection.query(
+  const userInfo = await dbQuery(
     "SELECT u.id FROM users u WHERE LOWER(u.username) = :username LIMIT 1",
     { username },
   );
 
-  release();
-
-  if (!(userInfo as any[]).length) {
-    throw new Error(`no user exists with username ${username}`);
-  }
-
-  return (userInfo as any[])[0].id as number;
+  return (userInfo as Array<{ id: number; }>)[0]?.id ?? null;
 };

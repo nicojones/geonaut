@@ -2,7 +2,7 @@
 import { getViewerId } from "@/functions/server/get-viewer-id.function";
 import { IUserData } from "@/types";
 
-import { getDbConnection } from "./db.config";
+import { dbQuery } from "./db.config";
 import { authoredBySql, canSeeSql } from "./selfie-authors.sql";
 
 /**
@@ -13,9 +13,7 @@ export const dbGetUserInfo = async (userId: number): Promise<IUserData> => {
 
   const selfId = await getViewerId();
 
-  const [connection, release] = await getDbConnection();
-
-  const [userFollowersInfoResult] = await connection.query(`
+  const userFollowersInfoResult = await dbQuery(`
     SELECT SUM(followers) AS followers, SUM(following) AS following, SUM(pictures) AS pictures FROM (
         SELECT CAST(COUNT(f.follower) as UNSIGNED) AS followers, 0 AS following, 0 AS pictures FROM follow f WHERE f.followed = :userId
         UNION
@@ -32,7 +30,7 @@ export const dbGetUserInfo = async (userId: number): Promise<IUserData> => {
 
   const userFollowersInfo: IUserData = (userFollowersInfoResult as any[])[0];
 
-  const [userProfileInfoResult] = await connection.query(`
+  const userProfileInfoResult = await dbQuery(`
       SELECT
         u.name,
         u.username,
@@ -51,14 +49,12 @@ export const dbGetUserInfo = async (userId: number): Promise<IUserData> => {
 
   let iFollowUser: boolean = false;
   if (selfId) {
-    const [iFollowUserResult] = await connection.query(
+    const iFollowUserResult = await dbQuery(
       "SELECT f.* FROM follow f WHERE f.follower = :follower AND f.followed = :followed LIMIT 1",
       { follower: selfId, followed: userId },
     );
     iFollowUser = Boolean((iFollowUserResult as any[]).length);
   }
-
-  release();
 
   const userData: IUserData = {
     ...userFollowersInfo,

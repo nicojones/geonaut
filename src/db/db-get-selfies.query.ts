@@ -2,7 +2,7 @@
 import { getViewerId } from "@/functions/server/get-viewer-id.function";
 import { IGetSelfiesOptions, ISelfie } from "@/types";
 
-import { getDbConnection } from "./db.config";
+import { dbQuery } from "./db.config";
 import { attachCoauthors, authoredBySql, canSeeSql } from "./selfie-authors.sql";
 
 /**
@@ -22,9 +22,8 @@ export const dbGetSelfies = async (
   "use server";
 
   const selfId = await getViewerId();
-  const [connection, release] = await getDbConnection();
   if (userId) {
-    const [results, _fields] = await connection.query(
+    const results = await dbQuery(
       `
       SELECT
               s.id, s.user_id, s.active_hash, s.hash, s.title, s.short_desc, s.selfie_date,
@@ -54,12 +53,11 @@ export const dbGetSelfies = async (
       },
     );
 
-    await attachCoauthors(connection, results as ISelfie[]);
-    release();
+    await attachCoauthors(results as ISelfie[]);
 
     return results as ISelfie[];
   } else {
-    const [results, _fields] = await connection.query(
+    const results = await dbQuery(
       `
         SELECT
               s.id, s.user_id, s.active_hash, s.hash, s.title, s.short_desc, s.selfie_date,
@@ -88,8 +86,7 @@ export const dbGetSelfies = async (
       },
     );
 
-    await attachCoauthors(connection, results as ISelfie[]);
-    release();
+    await attachCoauthors(results as ISelfie[]);
 
     return results as ISelfie[];
   }
