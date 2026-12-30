@@ -2,7 +2,7 @@
 import { getViewerId } from "@/functions/server/get-viewer-id.function";
 import { IGetSelfiesOptions, ISelfie } from "@/types";
 
-import { getDbConnection } from "./db.config";
+import { dbQuery } from "./db.config";
 
 /**
  * Every user's latest public selfie (the /users page). Private selfies never show here, whoever is looking.
@@ -14,8 +14,7 @@ export const dbGetUsersWithLastSelfie = async (
 
   const selfId = await getViewerId();
 
-  const [connection, release] = await getDbConnection();
-  const [results, _fields] = await connection.query(
+  const results = await dbQuery(
     `
         SELECT
             s.*,
@@ -44,8 +43,6 @@ export const dbGetUsersWithLastSelfie = async (
       limit,
     },
   );
-
-  release();
 
   return results as ISelfie[];
 };

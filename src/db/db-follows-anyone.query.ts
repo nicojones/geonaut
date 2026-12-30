@@ -1,7 +1,7 @@
 "use server";
 import { getViewerId } from "@/functions/server/get-viewer-id.function";
 
-import { getDbConnection } from "./db.config";
+import { dbQuery } from "./db.config";
 
 /**
  * Whether the signed-in viewer (from the cookie, `getViewerId`) follows at least one user.
@@ -15,9 +15,7 @@ export const dbFollowsAnyone = async (): Promise<boolean> => {
     return false;
   }
 
-  const [connection, release] = await getDbConnection();
-  const [rows] = await connection.query("SELECT 1 FROM follow WHERE follower = :selfId LIMIT 1", { selfId });
-  release();
+  const rows = await dbQuery("SELECT 1 FROM follow WHERE follower = :selfId LIMIT 1", { selfId });
 
-  return (rows as unknown[]).length > 0;
+  return rows.length > 0;
 };

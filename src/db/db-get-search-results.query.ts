@@ -2,7 +2,7 @@
 import { getViewerId } from "@/functions/server/get-viewer-id.function";
 import { ISearchResultType } from "@/types";
 
-import { getDbConnection } from "./db.config";
+import { dbQuery } from "./db.config";
 import { canSeeSql } from "./selfie-authors.sql";
 
 export interface ISearchResult {
@@ -124,9 +124,7 @@ export const dbGetSearchResults = async (
     }
   }
 
-  const [connection, release] = await getDbConnection();
-  const [results] = await connection.query(query, params);
-  release();
+  const results = await dbQuery(query, params);
 
   return results as ISearchResult[];
 };

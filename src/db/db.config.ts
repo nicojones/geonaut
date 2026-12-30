@@ -1,4 +1,4 @@
-"use server";
+import "server-only";
 
 import mysql from "mysql2/promise";
 // @ts-expect-error invalid Typescript
@@ -24,18 +24,23 @@ globalForDb.dbPool = globalForDb.dbPool || mysql.createPool({
 
 const dbPool = globalForDb.dbPool;
 
-export const getDbConnection = async (): Promise<[mysql.PoolConnection, () => void]> => {
-  // 2. Get a connection from the pool
+/**
+ * Runs one query and returns its rows. The connection goes back to the pool exactly once, also when the query fails.
+ *
+ * Don't hand out connections from here: one released twice stays in the pool after MySQL closes it, and every later
+ * query that picks it up fails.
+ *
+ * Not `dbPool.query()`: in mysql2 3.10 a parameter it can't format throws outside the promise, and the caller waits
+ * forever.
+ */
+export const dbQuery = async (sql: string, params: Record<string, unknown> | unknown[]): Promise<unknown[]> => {
   const connection = await dbPool.getConnection();
-
-  // 3. Return the connection and a proper release function
-  return [
-    connection,
-    () => {
-      dbPool.releaseConnection(connection);
-      connection.release();
-    }, // Use the connection's own release method
-  ];
+  try {
+    const [rows] = await connection.query(sql, params);
+    return rows as unknown[];
+  } finally {
+    connection.release();
+  }
 };
 
 export const namedPlaceholders: ((q: string, p: Record<string, any>) => { sql: string; values: any[]; }) = named();

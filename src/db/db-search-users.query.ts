@@ -2,7 +2,7 @@
 import { getViewerId } from "@/functions/server/get-viewer-id.function";
 import { ISelfieAuthor } from "@/types";
 
-import { getDbConnection } from "./db.config";
+import { dbQuery } from "./db.config";
 
 /**
  * The user with exactly this username (case-insensitive, an optional leading "@" ignored), for the co-author picker.
@@ -18,8 +18,7 @@ export const dbSearchUsers = async (query: string): Promise<ISelfieAuthor[]> => 
   }
   const selfId = await getViewerId();
 
-  const [connection, release] = await getDbConnection();
-  const [results] = await connection.query(
+  const results = await dbQuery(
     `
       SELECT u.id, u.username, u.name, u.profile_pic, u.profile_pic_default
       FROM users u
@@ -32,7 +31,6 @@ export const dbSearchUsers = async (query: string): Promise<ISelfieAuthor[]> => 
       selfId,
     },
   );
-  release();
 
   return (results as Array<ISelfieAuthor & { profile_pic: string | null; profile_pic_default: string | null; }>)
     .map(({ profile_pic: profilePic, profile_pic_default: profilePicDefault, ...u }) => ({

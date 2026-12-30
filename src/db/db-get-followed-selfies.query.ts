@@ -2,7 +2,7 @@
 import { getViewerId } from "@/functions/server/get-viewer-id.function";
 import { IGetSelfiesOptions, ISelfie } from "@/types";
 
-import { getDbConnection } from "./db.config";
+import { dbQuery } from "./db.config";
 import { attachCoauthors, canSeeSql, followsAnAuthorSql } from "./selfie-authors.sql";
 
 /**
@@ -22,8 +22,7 @@ export const dbGetFollowedSelfies = async (
     return [];
   }
 
-  const [connection, release] = await getDbConnection();
-  const [results, _fields] = await connection.query(
+  const results = await dbQuery(
     `
         SELECT
             'selfie' AS 'type',
@@ -46,8 +45,7 @@ export const dbGetFollowedSelfies = async (
     },
   );
 
-  await attachCoauthors(connection, results as ISelfie[]);
-  release();
+  await attachCoauthors(results as ISelfie[]);
 
   return results as ISelfie[];
 };

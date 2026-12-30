@@ -1,6 +1,6 @@
-import type { PoolConnection } from "mysql2/promise";
-
 import { ISelfie, ISelfieAuthor } from "@/types";
+
+import { dbQuery } from "./db.config";
 
 /**
  * SQL condition: user `:param` is an author of selfie `alias` (the creator, or an approved co-author).
@@ -49,14 +49,13 @@ export const canSeeSql = (alias: string, param: string): string => `
  * Adds `coauthors` (approved only) to each selfie with one extra query, so the selfie rows never fan out.
  */
 export const attachCoauthors = async <T extends Pick<ISelfie, "id" | "coauthors">>(
-  connection: PoolConnection,
   selfies: T[],
 ): Promise<T[]> => {
   if (!selfies.length) {
     return selfies;
   }
   const ids = Array.from(new Set(selfies.map(s => s.id)));
-  const [rows] = await connection.query(
+  const rows = await dbQuery(
     `
       SELECT sa.selfie_id, u.id, u.username, u.name
       FROM selfie_authors sa

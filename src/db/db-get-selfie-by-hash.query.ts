@@ -4,7 +4,7 @@ import { decode } from "html-entities";
 import { getViewerId } from "@/functions/server/get-viewer-id.function";
 import { ISelfie } from "@/types";
 
-import { getDbConnection } from "./db.config"; // Adjust the import path as necessary
+import { dbQuery } from "./db.config";
 import { attachCoauthors, authoredBySql, canSeeSql } from "./selfie-authors.sql";
 
 /**
@@ -18,7 +18,6 @@ export const dbGetSelfieByHash = async (
 
   const selfId = await getViewerId();
 
-  const [connection, release] = await getDbConnection();
   let query = "";
   const params: Record<string, string | number> = { hash };
 
@@ -58,9 +57,8 @@ export const dbGetSelfieByHash = async (
     `;
   }
 
-  const [results] = await connection.query(query, params);
-  await attachCoauthors(connection, results as ISelfie[]);
-  release();
+  const results = await dbQuery(query, params);
+  await attachCoauthors(results as ISelfie[]);
 
   if ((results as any[]).length === 0) {
     return null;
@@ -77,9 +75,7 @@ export const dbGetSelfieByHash = async (
 
 // Placeholder function - replace with your actual implementation
 const getLongDesc = async (id: number): Promise<string | null> => {
-  const [connection, release] = await getDbConnection();
-  const [results] = await connection.query("SELECT long_desc FROM selfies WHERE id = ?", [id]);
-  release();
+  const results = await dbQuery("SELECT long_desc FROM selfies WHERE id = ?", [id]);
 
   if ((results as any[]).length === 0) {
     return null;
